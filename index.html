@@ -10,11 +10,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 ui-rounded,"SF
 h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(38px,6.5vw,60px);font-weight:800}h2{font-size:30px;font-weight:800}h3{font-size:18px;line-height:1.6;font-weight:700;margin:32px 0 8px}.step~h3{border-top:2px solid var(--line);padding-top:20px;margin-top:36px}
 p{margin:12px 0}a{color:var(--link)}
 .hero{background:var(--sun);color:#17181c}
-.hero>div{max-width:1040px;margin:0 auto;padding:56px 20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero>div{max-width:1040px;margin:0 auto;padding:52px 20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
 .hero p{margin:18px 0 26px}
 .btn,.code button{display:block;width:100%;max-width:340px;min-height:52px;border:0;border-radius:16px;background:#17181c;color:#fff;font:700 18px/24px ui-rounded,"SF Pro Rounded",system-ui,sans-serif;text-align:center;text-decoration:none;padding:14px 20px;cursor:pointer}
 @media(prefers-color-scheme:dark){.code button{background:var(--sun);color:#17181c}}
-.phone{justify-self:center;width:100%;max-width:310px;border:9px solid #17181c;border-radius:52px;overflow:hidden;background:#17181c}.phone img{max-width:none;margin:0;border:0;border-radius:42px}
+.phone{justify-self:center;width:100%;max-width:380px}.phone img{max-width:none;margin:0;border:0;border-radius:36px}
 .demo{justify-self:center;width:100%;max-width:330px}
 .w{background:#fff;color:#17181c;border-radius:36px;padding:22px 24px;line-height:1.25}
 .w small{color:#6f727b;font-size:17px}.w strong{display:block;font-size:42px;line-height:1.15}
@@ -23,7 +23,8 @@ p{margin:12px 0}a{color:var(--link)}
 .b i{position:absolute;inset:0 auto 0 0;border-radius:9px;transition:width .4s,background .4s}.b u{position:absolute;top:-4px;width:4px;height:17px;margin-left:-2px;border-radius:4px;background:#17181c;transition:left .4s}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .tabs button{min-height:44px;border:2px solid #17181c;border-radius:14px;background:none;color:#17181c;font:700 15px/1.2 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;padding:4px;cursor:pointer}.tabs button[aria-pressed=true]{background:#17181c;color:#fff}
-.hero .demo p{font-size:15px;margin:12px 4px 0;min-height:47px}
+.demo p{font-size:15px;margin:12px 4px 0;min-height:47px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:18px;align-items:start}.card{background:var(--sun);color:#17181c;border-radius:32px;padding:20px 20px 10px;display:grid}.read>div>p:first-child{margin-top:0}.read .cap{margin:10px 4px 0;color:var(--mute);font-size:15px}
 main{max-width:760px;margin:0 auto;padding:20px 20px 64px}
 section{margin-top:56px}
 .step{display:flex;align-items:center;gap:16px;margin-bottom:8px}.step b{flex:none;width:52px;height:52px;border-radius:18px;background:var(--sun);color:#17181c;font-size:30px;font-weight:800;display:grid;place-items:center}
@@ -38,28 +39,27 @@ textarea{display:block;width:100%;height:170px;white-space:pre;resize:vertical;m
 .note{background:var(--soft);border-radius:16px;padding:12px 16px}.note p,.note ul{margin:4px 0}.note li{margin:6px 0}
 img{display:block;width:100%;max-width:400px;height:auto;margin:14px 0;border:1px solid var(--line);border-radius:20px}
 figure{margin:16px 0 20px}figure img{max-width:560px;margin:0}figcaption{color:var(--mute);font-size:15px;font-weight:400;margin:8px 4px 0}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;margin:16px 0}dd{margin:0}
+dl{margin:0}dt{margin-top:14px}dd{margin:4px 0 0}
 details{background:var(--soft);border-radius:20px;padding:4px 20px;margin:14px 0}details pre{background:var(--bg)}summary{font-weight:700;padding:14px 0;cursor:pointer}
 :focus-visible{outline:3px solid #0a5bd3;outline-offset:3px}
-@media(max-width:760px){.hero>div{grid-template-columns:minmax(0,1fr);padding:40px 20px;gap:32px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero>div{grid-template-columns:minmax(0,1fr);padding:40px 20px;gap:32px}.read{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header class="hero"><div>
 <div><h1>Apple Pay spending limits</h1><p>A free iPhone widget. Pay as usual and see how much you can still spend today, this week and this month.</p><a class="btn" href="#start">Set it up</a></div>
-<div class="demo"><div class="w"><small>Today</small><strong id="amt"></strong><div class="b" id="b0"><i></i><u></u></div><small id="left"></small>
-<div class="r"><span>Week</span><b id="t1"></b></div><div class="b" id="b1"><i></i><u></u></div>
-<div class="r"><span>Month</span><b id="t2"></b></div><div class="b" id="b2"><i></i><u></u></div></div>
-<div class="tabs"><button type="button" aria-pressed="true">On track</button><button type="button" aria-pressed="false">Too fast</button><button type="button" aria-pressed="false">Limit reached</button></div>
-<p id="say" aria-live="polite"></p></div>
+<div class="phone"><img src="img/phone.jpg?v=75dcc438" width="1184" height="1190" alt="iPhone Home Screen with the widget among the apps"></div>
 </div></header>
 <main>
 <section><h2>How to read it</h2>
-<figure><img src="img/colors.png?v=c0b6c755" width="1068" height="372" loading="lazy" alt="Three widgets: on track in green, too fast in orange, monthly limit reached in red">
-<figcaption>Green: on track. Orange: too fast. Red: over the limit.</figcaption></figure>
-<p>The black line shows where to be by the end of today. Stay before it.</p>
+<div class="read"><div><div class="card"><div class="demo"><div class="w"><small>Today</small><strong id="amt"></strong><div class="b" id="b0"><i></i><u></u></div><small id="left"></small>
+<div class="r"><span>Week</span><b id="t1"></b></div><div class="b" id="b1"><i></i><u></u></div>
+<div class="r"><span>Month</span><b id="t2"></b></div><div class="b" id="b2"><i></i><u></u></div></div>
+<div class="tabs"><button type="button" aria-pressed="true">On track</button><button type="button" aria-pressed="false">Too fast</button><button type="button" aria-pressed="false">Limit reached</button></div>
+<p id="say" aria-live="polite"></p></div></div><p class="cap">Green: on track. Orange: too fast. Red: over the limit.</p></div>
+<div><p>The black line shows where to be by the end of today. Stay before it.</p>
 <dl><dt><span class="k">Today</span></dt><dd>How much you can spend today and still end the month within your limit. If you spent too much before, the line moves left.</dd>
 <dt><span class="k">Week</span></dt><dd>Your plan from Monday to today. With a limit of 100 a day, on Wednesday the line is at 300.</dd>
-<dt><span class="k">Month</span></dt><dd>Your plan from the 1st to today. With a limit of 100 a day, on the 10th the line is at 1000.</dd></dl></section>
+<dt><span class="k">Month</span></dt><dd>Your plan from the 1st to today. With a limit of 100 a day, on the 10th the line is at 1000.</dd></dl></div></div></section>
 
 <section><h2>How to use it</h2>
 <div class="two"><div><h3>Just pay</h3><p>Pay with Apple Pay. The widget saves the payment for you.</p></div>
@@ -518,7 +518,7 @@ const states = [
   { amt: '40 $', left: 'Monthly limit reached', b: [[40,0,'o'],[49,86,'g'],[100,84,'r']], t: ['340/700','3140/3100'], say: 'The money for this month is spent.' }];
 const colors = { g: '#34c759', o: '#ff9500', r: '#ff3b30' }, $ = id => document.getElementById(id), tabs = [...document.querySelectorAll('.tabs button')];
 const show = n => {
-  const s = states[n]; $('amt').textContent = s.amt; $('left').textContent = s.left; $('t1').textContent = s.t[0]; $('t2').textContent = s.t[1]; $('say').textContent = s.say;
+  const s = states[n]; $('amt').textContent = s.amt; $('left').textContent = s.left; $('t1').textContent = s.t[0]; $('t2').textContent = s.t[1]; [1, 2].forEach(i => $('t' + i).style.color = s.b[i][2] === 'g' ? '' : colors[s.b[i][2]]); $('say').textContent = s.say;
   s.b.forEach(([w, line, c], i) => { const [fill, mark] = $('b' + i).children; fill.style.width = w + '%'; fill.style.background = colors[c]; mark.style.left = Math.min(99, Math.max(1, line)) + '%'; });
   tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
 };
