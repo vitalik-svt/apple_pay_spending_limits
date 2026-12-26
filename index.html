@@ -37,7 +37,7 @@ button,.app{display:block;width:100%;min-height:48px;border:0;border-radius:12px
 <p>Do not add Apple Pay payments by hand. They would be counted twice.</p>
 
 <h2>What you need</h2>
-<ul><li>An iPhone with Apple Pay.</li><li>The free app Scriptable.</li><li>The Shortcuts app. It is already on your iPhone.</li></ul>
+<ul><li>An iPhone with Apple Pay and <strong>iOS 17 or later</strong>. To check: <strong>Settings</strong>, <strong>General</strong>, <strong>About</strong>.</li><li>The free app Scriptable, <strong>latest version</strong>. If you already have it, update it in the App Store.</li><li>The Shortcuts app. It is already on your iPhone.</li></ul>
 <p>Your payments stay on your phone. The widget uses the internet only to get exchange rates.</p>
 
 <h2>Step 1. Add the widget script</h2>
@@ -408,7 +408,7 @@ const CURRENCIES = {
 <ol>
 <li>Open <strong>Shortcuts</strong>. Go to <strong>Automation</strong>, tap <strong>+</strong> and choose <strong>Wallet</strong>. Choose your cards and <strong>Run Immediately</strong>. Then create a new blank automation.</li>
 <li>Add the action <strong>Text</strong>. Put <strong>Shortcut Input</strong> in it. Tap <strong>Shortcut Input</strong> and choose <strong>Amount</strong>.<img src="img/amount.png" width="800" height="291" alt="Tap Shortcut Input, then choose Amount"></li>
-<li>Add the action <strong>Run</strong> from Scriptable. Tap <strong>saved script</strong> and choose <strong>JavaScript code</strong>. It should look like this:<img src="img/javascript-code.png" width="800" height="132" alt="The action says Run JavaScript code"></li>
+<li>Search for <code>Scriptable</code> and add its action <strong>Run</strong>. It has a dark icon with <code>{ }</code>. Do not use “Run JavaScript on Web Page”, that is a different action. Tap <strong>saved script</strong> and choose <strong>JavaScript code</strong>. It should look like this:<img src="img/javascript-code.png" width="800" height="132" alt="The action says Run JavaScript code"></li>
 <li>Tap the small arrow next to <strong>JavaScript code</strong>. Copy this code and paste it into the code field:<div class="code"><button type="button">Copy the payment code</button><p class="tip">Button does not work? Tap the code, then Select All and Copy.</p><textarea readonly spellcheck="false" aria-label="the payment code">const transactionAmount = `AMOUNT`;
 
 if (/\d/.test(transactionAmount)) {
