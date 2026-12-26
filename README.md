@@ -4,4 +4,4 @@ A free iPhone widget that shows how much you spent with Apple Pay today, this we
 
 **[Open the guide](https://vitalik-svt.github.io/apple_pay_spending_limits/)**
 
-![The widget](img/widget.png)
+![The widget](img/colors.png)

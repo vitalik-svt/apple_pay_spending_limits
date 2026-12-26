@@ -3,48 +3,77 @@
 <meta name="description" content="A free iPhone widget that shows how much you spent with Apple Pay today, this week and this month.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--c:light-dark(#0b5d63,#6fd0d6);--line:light-dark(#d5d9db,#2b3638);--code:light-dark(#f3f5f5,#162023)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15161a);--ink:light-dark(#17181c,#f1f1f3);--mute:light-dark(#74767f,#a0a3ad);--soft:light-dark(#f4f4f6,#212328);--line:light-dark(#dcdde2,#3a3d45);--sun:#ffd23f;--type:light-dark(#fff0b8,#4a3f14);--link:light-dark(#0a5bd3,#86b6ff)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif;overflow-wrap:break-word}
-header{background:#0b5d63;color:#fff;padding:36px max(16px,calc(50% - 360px))}
-h1{font-size:34px;line-height:1.1;margin:0 0 12px}header p{margin:0}
-main{max-width:752px;margin:0 auto;padding:8px 16px 48px}
-h2{font-size:24px;line-height:1.2;margin:40px 0 12px}h3{font-size:19px;margin:28px 0 8px}
-a{color:var(--c)}ol,ul{padding-inline-start:26px}li{margin:12px 0}
-img{display:block;width:100%;max-width:440px;height:auto;margin:12px 0;border:1px solid var(--line);border-radius:14px}
-code,textarea,pre{font-family:ui-monospace,Menlo,monospace}code{font-size:.92em}
-pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px;line-height:1.4;overflow-x:auto}
-textarea{display:block;width:100%;height:220px;background:var(--code);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;line-height:1.4;white-space:pre;overflow:auto}
-button,.app{display:block;width:100%;min-height:48px;border:0;border-radius:12px;background:#0b5d63;color:#fff;font:600 17px/24px system-ui,sans-serif;text-align:center;text-decoration:none;padding:12px}
-.app{max-width:440px;margin:10px 0}.code{margin:12px 0}.tip{font-size:15px;margin:8px 0}
-:focus-visible{outline:3px solid #e0a800;outline-offset:2px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(38px,6.5vw,60px);font-weight:800}h2{font-size:32px;font-weight:800}h3{font-size:22px;margin:32px 0 8px}
+p{margin:12px 0}a{color:var(--link)}
+.hero{background:var(--sun);color:#17181c}
+.hero>div{max-width:1040px;margin:0 auto;padding:56px 20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero p{font-size:21px;line-height:1.45;margin:18px 0 26px}
+.btn,.code button{display:block;width:100%;max-width:340px;min-height:52px;border:0;border-radius:16px;background:#17181c;color:#fff;font:700 18px/24px ui-rounded,"SF Pro Rounded",system-ui,sans-serif;text-align:center;text-decoration:none;padding:14px 20px;cursor:pointer}
+main .btn{margin:12px 0 6px}
+@media(prefers-color-scheme:dark){main .btn,.code button{background:var(--sun);color:#17181c}}
+.demo{justify-self:center;width:100%;max-width:330px}
+.w{background:#fff;color:#17181c;border-radius:36px;padding:22px 24px;line-height:1.25}
+.w small{color:#6f727b;font-size:17px}.w strong{display:block;font-size:42px;line-height:1.15}
+.r{display:flex;justify-content:space-between;font-size:16px;margin-top:10px}.r span{color:#6f727b}
+.b{position:relative;height:9px;border-radius:9px;background:#dedfe3;margin:7px 0}
+.b i{position:absolute;inset:0 auto 0 0;border-radius:9px;transition:width .4s,background .4s}.b u{position:absolute;top:-4px;width:4px;height:17px;margin-left:-2px;border-radius:4px;background:#17181c;transition:left .4s}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.tabs button{min-height:44px;border:2px solid #17181c;border-radius:14px;background:none;color:#17181c;font:700 15px/1.15 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;padding:4px;cursor:pointer}.tabs button[aria-pressed=true]{background:#17181c;color:#fff}
+.hero .demo p{font-size:16px;margin:12px 4px 0;min-height:47px}
+main{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+section{margin-top:56px}
+.step{display:flex;align-items:center;gap:16px;margin-bottom:8px}.step b{flex:none;width:52px;height:52px;border-radius:18px;background:var(--sun);color:#17181c;font-size:28px;font-weight:800;display:grid;place-items:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}.two>div{background:var(--soft);border-radius:24px;padding:22px 24px}.two h3{margin:0 0 6px}.two p{margin:0}
+ol,ul{padding-inline-start:28px;margin:10px 0}main>section>ol>li{margin:26px 0}main>section>ol>li::marker{font-weight:800}li li{margin:5px 0}
+.n{white-space:nowrap}
+.k{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:0 8px;font-weight:650;font-size:.92em;line-height:1.5}
+code{background:var(--type);border-radius:7px;padding:2px 7px;font:600 .88em ui-monospace,Menlo,monospace}
+pre,textarea{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px;font:16px/1.45 ui-monospace,Menlo,monospace;overflow:auto}pre code{background:none;padding:0;font:inherit}
+textarea{display:block;width:100%;height:170px;white-space:pre;resize:vertical;margin-top:10px}.code{margin:14px 0}.tip{font-size:15px;margin:8px 0}
+.note{background:var(--soft);border-radius:16px;padding:12px 16px}
+img{display:block;width:100%;max-width:400px;height:auto;margin:14px 0;border:1px solid var(--line);border-radius:20px}
+figure{margin:16px 0 20px}figure img{max-width:560px;margin:0}figcaption{color:var(--mute);font-size:15px;font-weight:400;margin:8px 4px 0}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;margin:16px 0}dd{margin:0}
+details{background:var(--soft);border-radius:20px;padding:4px 20px;margin:14px 0}details pre{background:var(--bg)}summary{font-weight:750;padding:14px 0;cursor:pointer}
+:focus-visible{outline:3px solid #0a5bd3;outline-offset:3px}
+@media(max-width:760px){.hero>div{grid-template-columns:minmax(0,1fr);padding:40px 20px;gap:32px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<header><h1>Apple Pay spending limits</h1><p>Pay with your iPhone. A widget shows how much you spent today, this week and this month, and if you are still within your limit.</p></header>
+<header class="hero"><div>
+<div><h1>Apple Pay spending limits</h1><p>A free iPhone widget. Pay as usual and see how much you can still spend today, this week and this month.</p><a class="btn" href="#start">Set it up</a></div>
+<div class="demo"><div class="w"><small>Today</small><strong id="amt"></strong><div class="b" id="b0"><i></i><u></u></div><small id="left"></small>
+<div class="r"><span>Week</span><b id="t1"></b></div><div class="b" id="b1"><i></i><u></u></div>
+<div class="r"><span>Month</span><b id="t2"></b></div><div class="b" id="b2"><i></i><u></u></div></div>
+<div class="tabs"><button type="button" aria-pressed="true">On track</button><button type="button" aria-pressed="false">Too fast</button><button type="button" aria-pressed="false">Limit reached</button></div>
+<p id="say" aria-live="polite"></p></div>
+</div></header>
 <main>
-<h2>What it looks like</h2>
-<img src="img/widget.png" width="1080" height="372" alt="Small and wide widget. Today 45 dollars, 55 dollars left, with week and month below">
-<p><strong>The black line means: try not to go past it today.</strong></p>
-<ul><li><strong>The color stops before the line:</strong> you spend slower than planned. Good.</li>
-<li><strong>The color goes past the line:</strong> you spend too fast.</li></ul>
-<p>In <strong>Today</strong>, the line moves left if you spent too much before. Stay before the line, and you will end the month within your limit.</p>
-<img src="img/colors.png" width="1068" height="372" alt="Three widgets: on track in green, too fast in orange, monthly limit reached in red">
-<p><strong>Green:</strong> on track. <strong>Orange:</strong> past the line, too fast. <strong>Red:</strong> over the limit.</p>
+<section><h2>How to read it</h2>
+<figure><img src="img/colors.png" width="1068" height="372" loading="lazy" alt="Three widgets: on track in green, too fast in orange, monthly limit reached in red">
+<figcaption>Green: on track. Orange: past the line, too fast. Red: over the limit.</figcaption></figure>
+<p>The black line shows where to be by the end of today. Stay before it.</p>
+<dl><dt><span class="k">Today</span></dt><dd>How much you can spend today and still end the month within your limit. If you spent too much before, the line moves left.</dd>
+<dt><span class="k">Week</span></dt><dd>Your plan from Monday to today. With a limit of 100 a day, on Wednesday the line is at 300.</dd>
+<dt><span class="k">Month</span></dt><dd>Your plan from the 1st to today. With a limit of 100 a day, on the 10th the line is at 1000.</dd></dl></section>
 
-<h2>How to use it</h2>
-<p><strong>1. Just pay with Apple Pay.</strong> The payment is saved for you. You do nothing.</p>
-<p><strong>2. Tap the widget.</strong> Here you can add a payment by hand, for example cash. You can also delete the last payment.</p>
-<img src="img/add-payment.png" width="656" height="1076" alt="Window with an amount field, a button for each currency and a red delete button">
-<p>Do not add Apple Pay payments by hand. They would be counted twice.</p>
+<section><h2>How to use it</h2>
+<div class="two"><div><h3>Just pay</h3><p>Pay with Apple Pay. The widget saves the payment for you.</p></div>
+<div><h3>Tap the widget</h3><p>Add cash or other payments by hand, or delete the last one.</p></div></div>
+<img src="img/add-payment.png" width="656" height="1076" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></section>
 
-<h2>What you need</h2>
-<ul><li>An iPhone with Apple Pay and <strong>iOS 17 or later</strong>. To check: <strong>Settings</strong>, <strong>General</strong>, <strong>About</strong>.</li><li>The free app Scriptable, <strong>latest version</strong>. If you already have it, update it in the App Store.</li><li>The Shortcuts app. It is already on your iPhone.</li></ul>
-<p>Your payments stay on your phone. The widget uses the internet only to get exchange rates.</p>
+<section id="start"><h2>What you need</h2>
+<ul><li>iPhone with Apple Pay and <strong>iOS 17 or later</strong>. Check it in <span class="k">Settings</span> → <span class="k">General</span> → <span class="n"><span class="k">About</span>.</span></li>
+<li>The free app <span class="n"><span class="k">Scriptable</span>,</span> latest version.</li></ul>
+<p>Your payments stay on your iPhone. The widget goes online only for exchange rates.</p></section>
 
-<h2>Step 1. Add the widget script</h2>
-<ol>
-<li>Install <strong>Scriptable</strong> from the App Store:<a class="app" href="https://apps.apple.com/app/id1405459188">Get Scriptable</a><span class="tip">https://apps.apple.com/app/id1405459188</span></li>
-<li>Open Scriptable. Tap <strong>+</strong> and name the script <code>DailySpend</code>.</li>
-<li>Copy this code and paste it into the script:<div class="code"><button type="button">Copy the widget code</button><p class="tip">Button does not work? Tap the code, then Select All and Copy.</p><textarea readonly spellcheck="false" aria-label="the widget code">// Apple Pay spending limits: a widget for Scriptable
+<section><div class="step"><b>1</b><h2>Add the widget code</h2></div>
+<ol><li>Install <span class="k">Scriptable</span> from the App Store:<a class="btn" href="https://apps.apple.com/app/id1405459188">Get Scriptable</a></li>
+<li>Open it, tap <span class="k">+</span> and name the script <span class="n"><code>DailySpend</code>.</span></li>
+<li>Copy this code and paste it into the script:<div class="code"><button type="button">Copy the widget code</button><textarea readonly spellcheck="false" aria-label="the widget code">// Apple Pay spending limits: a widget for Scriptable
 // ---------- SETTINGS: change these ----------
 const DAY_LIMIT = 100;   // how much you want to spend per day
 const CURRENCY = &quot;USD&quot;;  // your currency, one from the list below
@@ -383,33 +412,36 @@ if (config.runsInWidget) {
   await convertPending();
   await openAddDialog();
 }
-Script.complete();</textarea></div></li>
-<li>At the top of the code, set your daily limit and your currency:
-<pre>const DAY_LIMIT = 100;
-const CURRENCY = "USD";</pre>
-You can use <code>USD</code>, <code>EUR</code>, <code>GBP</code> or <code>GEL</code>. The week and month limits are counted for you.</li>
-<li>Run the script. You should see the window “Add a payment”. Tap <strong>Close</strong>.</li>
-</ol>
-<h3>My currency is not in the list</h3>
+Script.complete();</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div></li>
+<li>At the top of the code, set your daily limit and currency:
+<pre><code>const DAY_LIMIT = 100;
+const CURRENCY = "USD";</code></pre>
+You can use <code>USD</code> <code>EUR</code> <code>GBP</code> <span class="n"><code>GEL</code>.</span> The week and month limits are counted for you.
+<details><summary>My currency is not here</summary>
 <p>Add one line with your currency. Example for Poland:</p>
-<pre>const CURRENCY = "PLN";
+<pre><code>const CURRENCY = "PLN";
 const CURRENCIES = {
   PLN: "zł",
   USD: "$",
   EUR: "€",
   GBP: "£",
   GEL: "₾",
-};</pre>
-<ul><li><code>PLN</code> is the currency code. Find yours <a href="https://www.exchangerate-api.com/docs/supported-currencies">in this list</a>.</li>
-<li><code>zł</code> is the currency sign. Copy it from any payment in Wallet.</li></ul>
-<p>Payments in other currencies are changed into yours.</p>
+};</code></pre>
+<ul><li><code>PLN</code> is the code. Find yours <a href="https://www.exchangerate-api.com/docs/supported-currencies">in this list</a>.</li><li><code>zł</code> is the sign. Copy it from any payment in Wallet.</li></ul></details></li>
+<li>Run the script. You should see the window <span class="n"><span class="k">Add a payment</span>.</span> Tap <span class="n"><span class="k">Close</span>.</span></li></ol></section>
 
-<h2>Step 2. Save payments automatically</h2>
+<section><div class="step"><b>2</b><h2>Save payments automatically</h2></div>
 <ol>
-<li>Open <strong>Shortcuts</strong>. Go to <strong>Automation</strong>, tap <strong>+</strong> and choose <strong>Wallet</strong>. Choose your cards and <strong>Run Immediately</strong>. Then create a new blank automation.</li>
-<li>Add the action <strong>Text</strong>. Put <strong>Shortcut Input</strong> in it. Tap <strong>Shortcut Input</strong> and choose <strong>Amount</strong>.<img src="img/amount.png" width="800" height="291" alt="Tap Shortcut Input, then choose Amount"></li>
-<li>Search for <code>Scriptable</code> and add its action <strong>Run</strong>. It has a dark icon with <code>{ }</code>. Do not use “Run JavaScript on Web Page”, that is a different action. Tap <strong>saved script</strong> and choose <strong>JavaScript code</strong>. It should look like this:<img src="img/javascript-code.png" width="800" height="132" alt="The action says Run JavaScript code"></li>
-<li>Tap the small arrow next to <strong>JavaScript code</strong>. Copy this code and paste it into the code field:<div class="code"><button type="button">Copy the payment code</button><p class="tip">Button does not work? Tap the code, then Select All and Copy.</p><textarea readonly spellcheck="false" aria-label="the payment code">const transactionAmount = `AMOUNT`;
+<li>Open the <span class="k">Shortcuts</span> app and start a new automation:
+<ul><li>Tap <span class="k">Automation</span> at the bottom.</li><li>Tap <span class="k">+</span> at the top.</li><li>Choose <span class="n"><span class="k">Wallet</span>.</span> On older iOS it is called <span class="n"><span class="k">Transaction</span>.</span></li><li>Choose your cards.</li><li>Choose <span class="k">Run Immediately</span> and tap <span class="n"><span class="k">Next</span>.</span></li><li>Choose <span class="n"><span class="k">New Blank Automation</span>.</span></li></ul></li>
+<li>Add the amount:
+<ul><li>Search for <span class="k">Text</span> and add this action.</li><li>Tap inside it. Above the keyboard, tap <span class="n"><span class="k">Shortcut Input</span>.</span></li><li>Tap the blue <span class="k">Shortcut Input</span> and choose <span class="n"><span class="k">Amount</span>.</span></li></ul>
+<img src="img/amount.png" width="800" height="291" loading="lazy" alt="Tap Shortcut Input, then choose Amount"></li>
+<li>Add the code action:
+<ul><li>Search for <span class="k">Scriptable</span> and add its action <span class="n"><span class="k">Run</span>.</span> The icon is dark with <span class="n"><code>{ }</code>.</span></li><li>Tap <span class="k">saved script</span> and choose <span class="n"><span class="k">JavaScript code</span>.</span></li></ul>
+<img src="img/javascript-code.png" width="800" height="132" loading="lazy" alt="The action says Run JavaScript code">
+<p class="note">Do not use <span class="k">Run JavaScript on Web Page</span>. It has a similar name, but it will not work.</p></li>
+<li>Tap the small arrow next to <span class="n"><span class="k">JavaScript code</span>.</span> Copy this code and paste it there:<div class="code"><button type="button">Copy the payment code</button><textarea readonly spellcheck="false" aria-label="the payment code">const transactionAmount = `AMOUNT`;
 
 if (/\d/.test(transactionAmount)) {
   const fm = FileManager.local();
@@ -425,27 +457,31 @@ if (/\d/.test(transactionAmount)) {
   notification.body = &quot;Wallet did not send the amount&quot;;
   await notification.schedule();
 }
-Script.complete();</textarea></div></li>
-<li>In the first line, double-tap the word <code>AMOUNT</code>. Then tap <strong>Text</strong> above the keyboard. Keep the <code>`</code> marks on both sides.<img src="img/text-button.png" width="800" height="203" alt="The Text button above the keyboard"></li>
-<li>Below the code, turn all switches off. Do not add anything in <strong>Add New Item</strong>.<img src="img/switches.png" width="800" height="538" alt="All three switches are off"></li>
-<li>Tap the blue check mark to save. Open the automation again and check that it looks like this:<img src="img/ready.png" width="800" height="676" alt="The finished automation, with Text between the two marks in the first line"></li>
-<li>Go to <strong>Settings</strong>, <strong>Apps</strong>, <strong>Wallet</strong> and turn on mobile data. Without it, payments may not be saved.</li>
+Script.complete();</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div></li>
+<li>In the first line, double-tap <span class="n"><code>AMOUNT</code>.</span> Above the keyboard, tap <span class="n"><span class="k">Text</span>.</span> Keep the <code>`</code> marks on both sides.
+<img src="img/text-button.png" width="800" height="203" loading="lazy" alt="The Text button above the keyboard"></li>
+<li>Below the code, keep <span class="k">Input Type</span> on <span class="k">None</span> and turn all switches off.
+<img src="img/switches.png" width="800" height="354" loading="lazy" alt="Input Type is None. Turn the switches off"></li>
+<li>Tap the blue check mark. Open the automation again and check that it looks like this:
+<img src="img/ready.png" width="800" height="676" loading="lazy" alt="The finished automation, with Text between the two marks in the first line"></li>
 </ol>
+<p class="note">Last thing: open <span class="k">Settings</span> → <span class="k">Apps</span> → <span class="k">Wallet</span> and turn on mobile data. Without it, payments may not be saved.</p></section>
 
-<h2>Step 3. Put the widget on your screen</h2>
-<ol>
-<li>Touch and hold the Home Screen. Tap <strong>Edit</strong>, <strong>Add Widget</strong>, <strong>Scriptable</strong>.</li>
-<li>Touch and hold the new widget. Tap <strong>Edit Widget</strong>.</li>
-<li>For <strong>Script</strong>, choose <code>DailySpend</code>. For <strong>When Interacting</strong>, choose <strong>Run Script</strong>. Leave <strong>Parameter</strong> empty.<img src="img/widget-settings.png" width="800" height="802" alt="Script is DailySpend, When Interacting is Run Script"></li>
-</ol>
-<p>You can also add it to the Lock Screen: touch and hold the Lock Screen, then tap <strong>Customize</strong>.</p>
+<section><div class="step"><b>3</b><h2>Put the widget on your screen</h2></div>
+<ol><li>Add the widget:
+<ul><li>Touch and hold the Home Screen.</li><li>Tap <span class="k">Edit</span> → <span class="k">Add Widget</span> → <span class="n"><span class="k">Scriptable</span>.</span></li><li>Choose the small or the wide one.</li></ul><img src="img/widget.png" width="1080" height="372" loading="lazy" alt="Small and wide widget"></li>
+<li>Touch and hold the new widget, tap <span class="k">Edit Widget</span> and set:
+<ul><li><span class="k">Script</span> to <code>DailySpend</code></li><li><span class="k">When Interacting</span> to <span class="k">Run Script</span></li></ul>
+<img src="img/widget-settings.png" width="800" height="802" loading="lazy" alt="Script is DailySpend, When Interacting is Run Script"></li></ol></section>
 
-<h2>Step 4. Test it</h2>
-<p>Pay for something with your iPhone. Then tap the widget. You should see the new amount in the window. The widget itself can take a few minutes to change.</p>
+<section><div class="step"><b>4</b><h2>Test it</h2></div>
+<p>Pay for something with your iPhone, then tap the widget. The new amount should be there. The picture on your screen can take a few minutes to change.</p></section>
 
-<h2>Extra: see all your payments</h2>
-<p>In Scriptable, make one more script and name it <code>SpendHistory</code>. Paste this code and run it:</p>
-<div class="code"><button type="button">Copy the history code</button><p class="tip">Button does not work? Tap the code, then Select All and Copy.</p><textarea readonly spellcheck="false" aria-label="the history code">const fm = FileManager.local();
+<section><h2>Questions</h2>
+<details><summary>I changed the code, but the widget looks the same</summary><p>Remove the widget and add it again. Your payments will stay.</p></details>
+<details><summary>A payment is missing</summary><p>Sometimes Wallet sends the amount too late, or does not send it. This is common for online payments. Tap the widget and add it by hand.</p></details>
+<details><summary>When do the limits start again?</summary><p>Every day at midnight, every Monday, and on the 1st of every month.</p></details>
+<details><summary>Can I see all my payments?</summary><p>Yes. In <span class="n"><span class="k">Scriptable</span>,</span> make one more script, name it <span class="n"><code>SpendHistory</code>,</span> paste this code and run it:</p><div class="code"><button type="button">Copy the history code</button><textarea readonly spellcheck="false" aria-label="the history code">const fm = FileManager.local();
 const path = fm.joinPath(fm.documentsDirectory(), &quot;apple-pay-limits.json&quot;);
 const transactions = fm.fileExists(path) ? JSON.parse(fm.readString(path)) : [];
 
@@ -456,19 +492,22 @@ const lines = transactions.reverse().map(x =&gt; {
 });
 
 await QuickLook.present(lines.join(&quot;\n&quot;) || &quot;Nothing here yet&quot;);
-Script.complete();</textarea></div>
-
-<h2>Good to know</h2>
-<ul>
-<li>A new day starts at midnight, a new week on Monday, a new month on the 1st.</li>
-<li>Online Apple Pay payments may not be saved. Sometimes a payment in a shop is missed too.</li>
-<li>Payments older than one year are deleted.</li>
-<li>If you delete Scriptable, you will probably lose your payment history.</li>
-<li>Changed the code, but the widget looks the same? Remove the widget and add it again. Your payments will stay.</li>
-<li>Button names can be a little different in your version of iOS.</li>
-</ul>
+Script.complete();</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div><p>Payments older than one year are deleted.</p></details>
+<details><summary>What if I delete Scriptable?</summary><p>You will probably lose your payment history.</p></details></section>
 </main>
 <script>
+{
+const states = [
+  { amt: '45 $', left: '55 $ left', b: [[45,100,'g'],[36,86,'g'],[66,84,'g']], t: ['255/700','2055/3100'], say: 'The color is before the black line. You are fine.' },
+  { amt: '75 $', left: '25 $ left', b: [[75,62,'o'],[75,86,'g'],[90,84,'o']], t: ['525/700','2795/3100'], say: 'The color went past the line. Slow down a little.' },
+  { amt: '40 $', left: 'Monthly limit reached', b: [[40,0,'o'],[49,86,'g'],[100,84,'r']], t: ['340/700','3140/3100'], say: 'The money for this month is spent.' }];
+const colors = { g: '#34c759', o: '#ff9500', r: '#ff3b30' }, $ = id => document.getElementById(id), tabs = [...document.querySelectorAll('.tabs button')];
+const show = n => {
+  const s = states[n]; $('amt').textContent = s.amt; $('left').textContent = s.left; $('t1').textContent = s.t[0]; $('t2').textContent = s.t[1]; $('say').textContent = s.say;
+  s.b.forEach(([w, line, c], i) => { const [fill, mark] = $('b' + i).children; fill.style.width = w + '%'; fill.style.background = colors[c]; mark.style.left = Math.min(99, Math.max(1, line)) + '%'; });
+  tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+};
+tabs.forEach((b, i) => b.addEventListener('click', () => show(i))); show(0);
 for (const box of document.querySelectorAll('.code')) {
   const button = box.querySelector('button'), area = box.querySelector('textarea'), label = button.textContent;
   button.addEventListener('click', async () => {
@@ -478,5 +517,6 @@ for (const box of document.querySelectorAll('.code')) {
     button.textContent = ok ? 'Copied ✓' : 'Code selected. Tap Copy';
     setTimeout(() => button.textContent = label, 2500);
   });
+}
 }
 </script></body></html>
