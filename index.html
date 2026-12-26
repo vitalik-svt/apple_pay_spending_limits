@@ -63,16 +63,13 @@ details{background:var(--soft);border-radius:20px;padding:4px 20px;margin:14px 0
 
 <section><h2>How to use it</h2>
 <div class="two"><div class="easy"><h3>Just pay</h3><p>Just pay with Apple Pay.</p><p>…</p><p><strong>That’s it!</strong></p></div>
-<div><h3>Tap the widget</h3><p>Add cash or other payments by hand, or delete the last one.</p><img src="img/add-payment.png?v=ab1740e2" width="656" height="948" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></div></div></section>
+<div><h3>Tap the widget</h3><p>Add cash or other payments by hand, or delete the last one.</p><img src="img/add-payment.png?v=eb1c5c63" width="656" height="840" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></div></div></section>
 
 <section id="start"><h2>What you need</h2>
 <ul><li>iPhone with Apple Pay and <strong>iOS 17 or later</strong>. Check it in <span class="k">Settings</span> → <span class="k">General</span> → <span class="n"><span class="k">About</span>.</span></li>
 <li><a href="https://apps.apple.com/app/scriptable/id1405459188">Scriptable</a>, a free app. Use the latest version.<span class="url">https://apps.apple.com/app/scriptable/id1405459188</span></li>
 <li><a href="https://apps.apple.com/app/shortcuts/id915249334">Shortcuts</a>, a free app from Apple. It is usually already on your iPhone. If you deleted it, install it again.<span class="url">https://apps.apple.com/app/shortcuts/id915249334</span></li></ul>
-<div class="note"><p><strong>P.S. Your data is not sent anywhere.</strong></p>
-<ul><li>Your iPhone gives the script only one thing: the amount, for example <span class="n"><code>12.50 $</code>.</span> No card number, no shop name, no balance.</li>
-<li>The amounts are saved only on your iPhone, inside Scriptable.</li>
-<li>The script goes online only to download exchange rates. Your payments are not in that request.</li></ul></div></section>
+</section>
 
 <section><div class="step"><b>1</b><h2>Add the widget code</h2></div>
 <ol><li>Install <a href="https://apps.apple.com/app/scriptable/id1405459188">Scriptable</a> from the App Store.<span class="url">https://apps.apple.com/app/scriptable/id1405459188</span></li>
@@ -80,19 +77,37 @@ details{background:var(--soft);border-radius:20px;padding:4px 20px;margin:14px 0
 <li>Copy this code and paste it into the script:<div class="code"><button type="button">Copy the widget code</button><textarea readonly spellcheck="false" aria-label="the widget code">// Apple Pay spending limits: a widget for Scriptable
 // ---------- SETTINGS: change these ----------
 const DAY_LIMIT = 100;   // how much you want to spend per day
-const CURRENCY = &quot;USD&quot;;  // your currency, one from the list below
-
-// To add your currency, add a line:  CODE: &quot;sign&quot;,
-// CODE  3 letters, for example PLN. Find your country here:
-//       https://www.exchangerate-api.com/docs/supported-currencies
-// SIGN  copy it from any payment in Wallet, for example zł
-const CURRENCIES = {
-  USD: &quot;$&quot;,
-  EUR: &quot;€&quot;,
-  GBP: &quot;£&quot;,
-  GEL: &quot;₾&quot;,
-};
+const CURRENCY = &quot;USD&quot;;  // your currency
+const BUTTONS = [&quot;USD&quot;, &quot;EUR&quot;, &quot;GBP&quot;];  // currency buttons in the &quot;Add a payment&quot; window
+// All codes and countries: https://www.exchangerate-api.com/docs/supported-currencies
 // --------------------------------------------
+
+// Currencies with exchange rates: code and sign. You do not need to change this list
+const CURRENCIES = {
+  AED: &quot;AED&quot;, AFN: &quot;؋&quot;, ALL: &quot;ALL&quot;, AMD: &quot;֏&quot;, ANG: &quot;ANG&quot;, AOA: &quot;Kz&quot;, ARS: &quot;$&quot;, AUD: &quot;$&quot;,
+  AWG: &quot;AWG&quot;, AZN: &quot;₼&quot;, BAM: &quot;KM&quot;, BBD: &quot;$&quot;, BDT: &quot;৳&quot;, BGN: &quot;лв&quot;, BHD: &quot;BHD&quot;, BIF: &quot;BIF&quot;,
+  BMD: &quot;$&quot;, BND: &quot;$&quot;, BOB: &quot;Bs&quot;, BRL: &quot;R$&quot;, BSD: &quot;$&quot;, BTN: &quot;BTN&quot;, BWP: &quot;P&quot;, BYN: &quot;Br&quot;,
+  BZD: &quot;$&quot;, CAD: &quot;$&quot;, CDF: &quot;CDF&quot;, CHF: &quot;CHF&quot;, CLF: &quot;CLF&quot;, CLP: &quot;$&quot;, CNH: &quot;CNH&quot;, CNY: &quot;¥&quot;,
+  COP: &quot;$&quot;, CRC: &quot;₡&quot;, CUP: &quot;$&quot;, CVE: &quot;CVE&quot;, CZK: &quot;Kč&quot;, DJF: &quot;DJF&quot;, DKK: &quot;kr&quot;, DOP: &quot;$&quot;,
+  DZD: &quot;DZD&quot;, EGP: &quot;E£&quot;, ERN: &quot;ERN&quot;, ETB: &quot;ETB&quot;, EUR: &quot;€&quot;, FJD: &quot;$&quot;, FKP: &quot;£&quot;, FOK: &quot;kr&quot;,
+  GBP: &quot;£&quot;, GEL: &quot;₾&quot;, GGP: &quot;£&quot;, GHS: &quot;GH₵&quot;, GIP: &quot;£&quot;, GMD: &quot;GMD&quot;, GNF: &quot;FG&quot;, GTQ: &quot;Q&quot;,
+  GYD: &quot;$&quot;, HKD: &quot;$&quot;, HNL: &quot;L&quot;, HRK: &quot;kn&quot;, HTG: &quot;HTG&quot;, HUF: &quot;Ft&quot;, IDR: &quot;Rp&quot;, ILS: &quot;₪&quot;,
+  IMP: &quot;£&quot;, INR: &quot;₹&quot;, IQD: &quot;IQD&quot;, IRR: &quot;IRR&quot;, ISK: &quot;kr&quot;, JEP: &quot;£&quot;, JMD: &quot;$&quot;, JOD: &quot;JOD&quot;,
+  JPY: &quot;¥&quot;, KES: &quot;KES&quot;, KGS: &quot;сом&quot;, KHR: &quot;៛&quot;, KID: &quot;$&quot;, KMF: &quot;CF&quot;, KRW: &quot;₩&quot;, KWD: &quot;KWD&quot;,
+  KYD: &quot;$&quot;, KZT: &quot;₸&quot;, LAK: &quot;₭&quot;, LBP: &quot;L£&quot;, LKR: &quot;Rs&quot;, LRD: &quot;$&quot;, LSL: &quot;LSL&quot;, LYD: &quot;LYD&quot;,
+  MAD: &quot;MAD&quot;, MDL: &quot;L&quot;, MGA: &quot;Ar&quot;, MKD: &quot;MKD&quot;, MMK: &quot;K&quot;, MNT: &quot;₮&quot;, MOP: &quot;MOP$&quot;, MRU: &quot;MRU&quot;,
+  MUR: &quot;Rs&quot;, MVR: &quot;MVR&quot;, MWK: &quot;MWK&quot;, MXN: &quot;$&quot;, MYR: &quot;RM&quot;, MZN: &quot;MZN&quot;, NAD: &quot;$&quot;, NGN: &quot;₦&quot;,
+  NIO: &quot;C$&quot;, NOK: &quot;kr&quot;, NPR: &quot;Rs&quot;, NZD: &quot;$&quot;, OMR: &quot;OMR&quot;, PAB: &quot;PAB&quot;, PEN: &quot;S/&quot;, PGK: &quot;PGK&quot;,
+  PHP: &quot;₱&quot;, PKR: &quot;Rs&quot;, PLN: &quot;zł&quot;, PYG: &quot;₲&quot;, QAR: &quot;QAR&quot;, RON: &quot;lei&quot;, RSD: &quot;RSD&quot;, RUB: &quot;₽&quot;,
+  RWF: &quot;RF&quot;, SAR: &quot;SAR&quot;, SBD: &quot;$&quot;, SCR: &quot;SCR&quot;, SDG: &quot;SDG&quot;, SEK: &quot;kr&quot;, SGD: &quot;$&quot;, SHP: &quot;£&quot;,
+  SLE: &quot;SLE&quot;, SLL: &quot;SLL&quot;, SOS: &quot;SOS&quot;, SRD: &quot;$&quot;, SSP: &quot;£&quot;, STN: &quot;Db&quot;, SYP: &quot;£&quot;, SZL: &quot;SZL&quot;,
+  THB: &quot;฿&quot;, TJS: &quot;TJS&quot;, TMT: &quot;TMT&quot;, TND: &quot;TND&quot;, TOP: &quot;T$&quot;, TRY: &quot;₺&quot;, TTD: &quot;$&quot;, TVD: &quot;$&quot;,
+  TWD: &quot;$&quot;, TZS: &quot;TZS&quot;, UAH: &quot;₴&quot;, UGX: &quot;UGX&quot;, USD: &quot;$&quot;, UYU: &quot;$&quot;, UZS: &quot;soʻm&quot;, VES: &quot;VES&quot;,
+  VND: &quot;₫&quot;, VUV: &quot;VUV&quot;, WST: &quot;WST&quot;, XAF: &quot;FCFA&quot;, XCD: &quot;$&quot;, XCG: &quot;Cg.&quot;, XDR: &quot;XDR&quot;,
+  XOF: &quot;F CFA&quot;, XPF: &quot;CFPF&quot;, YER: &quot;YER&quot;, ZAR: &quot;R&quot;, ZMW: &quot;ZK&quot;, ZWG: &quot;ZWG&quot;, ZWL: &quot;ZWL&quot;,
+};
+// Your currency is always the first button
+const ADD_IN = [...new Set([CURRENCY, ...BUTTONS])];
 
 const SIGN = CURRENCIES[CURRENCY] || CURRENCY;
 const today = new Date();
@@ -128,19 +143,23 @@ function parseAmount(text, currency) {
   return n &gt; 0 ? n : null;
 }
 
+// Signs that belong to one currency, and the first choice for signs that many share
+const EXACT = {
+  &quot;US$&quot;: &quot;USD&quot;, &quot;CA$&quot;: &quot;CAD&quot;, &quot;A$&quot;: &quot;AUD&quot;, &quot;AU$&quot;: &quot;AUD&quot;, &quot;NZ$&quot;: &quot;NZD&quot;, &quot;HK$&quot;: &quot;HKD&quot;, &quot;MX$&quot;: &quot;MXN&quot;,
+  &quot;NT$&quot;: &quot;TWD&quot;, &quot;S$&quot;: &quot;SGD&quot;, &quot;R$&quot;: &quot;BRL&quot;, &quot;CN¥&quot;: &quot;CNY&quot;, &quot;JP¥&quot;: &quot;JPY&quot;,
+  &quot;$&quot;: &quot;USD&quot;, &quot;£&quot;: &quot;GBP&quot;, &quot;¥&quot;: &quot;JPY&quot;, &quot;€&quot;: &quot;EUR&quot;,
+};
+const cleanSign = text =&gt; text.replace(/[\d\s.,&#x27;’+\-\u200e\u200f\u061c]/g, &quot;&quot;);
+
 function parseCurrency(text) {
   const t = String(text);
-  const code = t.match(/(?:^|[^A-Za-z])([A-Z]{3})(?![A-Za-z])/);
-  if (code) return code[1];
-  // Long signs first (A$ before $), then your own currency
-  const codes = Object.keys(CURRENCIES).sort((a, b) =&gt;
-    CURRENCIES[b].length - CURRENCIES[a].length || (b === CURRENCY) - (a === CURRENCY));
-  const known = codes.find(c =&gt; t.includes(CURRENCIES[c]));
-  if (known &amp;&amp; CURRENCIES[known] !== &quot;$&quot;) return known;
-  if (t.includes(&quot;US$&quot;)) return &quot;USD&quot;;
-  if (known &amp;&amp; !/[A-Z]\$/.test(t)) return known;
-  // A plain number is in your currency. An unknown sign is not guessed
-  return /[^\d\s.,&#x27;’+\-]/.test(t) ? &quot;?&quot; : CURRENCY;
+  const code = (t.match(/[A-Z]{3}/g) || []).find(c =&gt; CURRENCIES[c]);
+  if (code) return code;
+  const sign = cleanSign(t);
+  if (!sign || sign === cleanSign(SIGN)) return CURRENCY; // no sign, or your own sign
+  if (EXACT[sign]) return EXACT[sign];
+  const same = Object.keys(CURRENCIES).filter(c =&gt; cleanSign(CURRENCIES[c]) === sign);
+  return same.length === 1 ? same[0] : &quot;?&quot;; // many currencies share this sign: do not guess
 }
 
 // A converted amount is valid only for the current currency
@@ -301,17 +320,16 @@ function ring(spent, limit) {
 }
 
 // Check the settings: is there a rate for each currency?
-async function checkCurrencies() {
-  if (!CURRENCIES[CURRENCY]) return &quot;Add &quot; + CURRENCY + &quot; to the CURRENCIES list&quot;;
+async function checkCurrency() {
   const rates = await loadRates();
   if (!(rates.USD &gt; 0)) return &quot;&quot;; // no internet, cannot check
-  const unknown = Object.keys(CURRENCIES).filter(c =&gt; c !== &quot;GEL&quot; &amp;&amp; !(rates[c] &gt; 0));
+  const unknown = ADD_IN.filter(c =&gt; c !== &quot;GEL&quot; &amp;&amp; !(rates[c] &gt; 0));
   return unknown.length ? &quot;No rate found. Check the currency code: &quot; + unknown.join(&quot;, &quot;) : &quot;&quot;;
 }
 
 // Opens when you tap the widget: add a payment or delete the last one
 async function openAddDialog() {
-  let hint = await checkCurrencies();
+  let hint = await checkCurrency();
   while (true) {
     const items = readAll();
     const last = items[items.length - 1];
@@ -321,8 +339,8 @@ async function openAddDialog() {
     if (hint) alert.message = hint;
     const field = alert.addTextField(&quot;Amount&quot;, &quot;&quot;);
     if (field &amp;&amp; field.setDecimalPadKeyboard) field.setDecimalPadKeyboard();
-    const currencies = Object.keys(CURRENCIES);
-    for (const c of currencies) alert.addAction(&quot;Add in &quot; + CURRENCIES[c] + &quot; (&quot; + c + &quot;)&quot;);
+    const currencies = ADD_IN;
+    for (const c of currencies) alert.addAction(&quot;Add in &quot; + (CURRENCIES[c] || c) + &quot; (&quot; + c + &quot;)&quot;);
     if (last) alert.addDestructiveAction(&quot;Delete last: &quot; + lastText);
     alert.addCancelAction(&quot;Close&quot;);
 
@@ -420,21 +438,13 @@ if (config.runsInWidget) {
   await openAddDialog();
 }
 Script.complete();</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div></li>
-<li>At the top of the code, set your daily limit and currency:
+<li>Change the settings at the top of the code:
 <pre><code>const DAY_LIMIT = 100;
-const CURRENCY = "USD";</code></pre>
-You can use <code>USD</code> <code>EUR</code> <code>GBP</code> <span class="n"><code>GEL</code>.</span> The week and month limits are counted for you.
-<details><summary>My currency is not here</summary>
-<p>Add one line with your currency. Example for Poland:</p>
-<pre><code>const CURRENCY = "PLN";
-const CURRENCIES = {
-  PLN: "zł",
-  USD: "$",
-  EUR: "€",
-  GBP: "£",
-  GEL: "₾",
-};</code></pre>
-<ul><li><code>PLN</code> is the code. Find yours <a href="https://www.exchangerate-api.com/docs/supported-currencies">in this list</a>.</li><li><code>zł</code> is the sign. Copy it from any payment in Wallet.</li></ul></details></li>
+const CURRENCY = "USD";
+const BUTTONS = ["USD", "EUR", "GBP"];</code></pre>
+<ul><li><code>DAY_LIMIT</code> is how much you want to spend per day. The week and month limits are counted for you.</li>
+<li><code>CURRENCY</code> is <code>USD</code> by default. You can change it to any code <a href="https://www.exchangerate-api.com/docs/supported-currencies">from this list</a>.<span class="url">https://www.exchangerate-api.com/docs/supported-currencies</span></li>
+<li><code>BUTTONS</code> are the currencies you can choose when you add a payment by hand. Use codes from the same list. Your own currency is always there.</li></ul></li>
 <li><strong>Short test:</strong> run the script. You should see the window <span class="n"><span class="k">Add a payment</span>.</span> Tap <span class="n"><span class="k">Close</span>.</span></li></ol></section>
 
 <section><div class="step"><b>2</b><h2>Save payments automatically</h2></div>
@@ -508,7 +518,10 @@ const lines = transactions.reverse().map(x =&gt; {
 
 await QuickLook.present(lines.join(&quot;\n&quot;) || &quot;Nothing here yet&quot;);
 Script.complete();</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div><p>Payments older than one year are deleted.</p></details>
-<details><summary>What if I delete Scriptable?</summary><p>You will probably lose your payment history.</p></details></section>
+<details><summary>What if I delete Scriptable?</summary><p>You will probably lose your payment history.</p></details>
+<details><summary>Is my data sent anywhere?</summary><p>No.</p><ul><li>Your iPhone gives the script only one thing: the amount, for example <span class="n"><code>12.50 $</code>.</span> No card number, no shop name, no balance.</li>
+<li>The amounts are saved only on your iPhone, inside Scriptable.</li>
+<li>The script goes online only to download exchange rates. Your payments are not in that request.</li></ul></details></section>
 </main>
 <script>
 {
