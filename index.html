@@ -14,6 +14,7 @@ p{margin:12px 0}a{color:var(--link)}
 .hero p{margin:18px 0 26px}
 .btn,.code button{display:block;width:100%;max-width:340px;min-height:52px;border:0;border-radius:16px;background:#17181c;color:#fff;font:700 18px/24px ui-rounded,"SF Pro Rounded",system-ui,sans-serif;text-align:center;text-decoration:none;padding:14px 20px;cursor:pointer}
 @media(prefers-color-scheme:dark){.code button{background:var(--sun);color:#17181c}}
+.phone{justify-self:center;width:100%;max-width:310px;border:9px solid #17181c;border-radius:52px;overflow:hidden;background:#17181c}.phone img{max-width:none;margin:0;border:0;border-radius:42px}
 .demo{justify-self:center;width:100%;max-width:330px}
 .w{background:#fff;color:#17181c;border-radius:36px;padding:22px 24px;line-height:1.25}
 .w small{color:#6f727b;font-size:17px}.w strong{display:block;font-size:42px;line-height:1.15}
@@ -26,7 +27,7 @@ p{margin:12px 0}a{color:var(--link)}
 main{max-width:760px;margin:0 auto;padding:20px 20px 64px}
 section{margin-top:56px}
 .step{display:flex;align-items:center;gap:16px;margin-bottom:8px}.step b{flex:none;width:52px;height:52px;border-radius:18px;background:var(--sun);color:#17181c;font-size:30px;font-weight:800;display:grid;place-items:center}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}.two>div{background:var(--soft);border-radius:24px;padding:22px 24px}.two h3{margin:0 0 6px}.two p{margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;align-items:start}.two img{margin:16px 0 4px}.two>div{background:var(--soft);border-radius:24px;padding:22px 24px}.two h3{margin:0 0 6px}.two p{margin:0}
 ol,ul{padding-inline-start:28px;margin:10px 0}main>section>ul>li{margin:10px 0}main>section>ol>li{margin:18px 0}main>section>ol>li::marker{font-weight:800}li li{margin:5px 0}
 .n{white-space:nowrap}
 .k{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:0 8px;font-weight:700;line-height:1.45}
@@ -53,7 +54,7 @@ details{background:var(--soft);border-radius:20px;padding:4px 20px;margin:14px 0
 </div></header>
 <main>
 <section><h2>How to read it</h2>
-<figure><img src="img/colors.png" width="1068" height="372" loading="lazy" alt="Three widgets: on track in green, too fast in orange, monthly limit reached in red">
+<figure><img src="img/colors.png?v=c0b6c755" width="1068" height="372" loading="lazy" alt="Three widgets: on track in green, too fast in orange, monthly limit reached in red">
 <figcaption>Green: on track. Orange: too fast. Red: over the limit.</figcaption></figure>
 <p>The black line shows where to be by the end of today. Stay before it.</p>
 <dl><dt><span class="k">Today</span></dt><dd>How much you can spend today and still end the month within your limit. If you spent too much before, the line moves left.</dd>
@@ -62,8 +63,7 @@ details{background:var(--soft);border-radius:20px;padding:4px 20px;margin:14px 0
 
 <section><h2>How to use it</h2>
 <div class="two"><div><h3>Just pay</h3><p>Pay with Apple Pay. The widget saves the payment for you.</p></div>
-<div><h3>Tap the widget</h3><p>Add cash or other payments by hand, or delete the last one.</p></div></div>
-<img src="img/add-payment.png" width="656" height="948" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></section>
+<div><h3>Tap the widget</h3><p>Add cash or other payments by hand, or delete the last one.</p><img src="img/add-payment.png?v=ab1740e2" width="656" height="948" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></div></div></section>
 
 <section id="start"><h2>What you need</h2>
 <ul><li>iPhone with Apple Pay and <strong>iOS 17 or later</strong>. Check it in <span class="k">Settings</span> → <span class="k">General</span> → <span class="n"><span class="k">About</span>.</span></li>
@@ -439,7 +439,7 @@ const CURRENCIES = {
 
 <section><div class="step"><b>2</b><h2>Save payments automatically</h2></div>
 <p>You will build an automation with two blocks:</p>
-<figure><img src="img/ready.png" width="900" height="752" loading="lazy" alt="The finished automation: block 1 is Text with Amount, block 2 is Run JavaScript code">
+<figure><img src="img/ready.png?v=a82c4a8b" width="900" height="752" loading="lazy" alt="The finished automation: block 1 is Text with Amount, block 2 is Run JavaScript code">
 <figcaption>1 takes the amount from Wallet. 2 saves it for the widget.</figcaption></figure>
 
 <h3>Start the automation</h3>
@@ -448,12 +448,12 @@ const CURRENCIES = {
 <h3>Block 1: the amount</h3>
 <ol><li>Search for <code>Text</code> and add this action.</li>
 <li>Tap inside the empty field. Above the keyboard, tap <span class="n"><span class="k">Shortcut Input</span>.</span></li>
-<li>Tap the blue <span class="k">Shortcut Input</span> label and choose <span class="n"><span class="k">Amount</span>.</span><img src="img/amount.png" width="800" height="291" loading="lazy" alt="Tap Shortcut Input, then choose Amount"></li></ol>
+<li>Tap the blue <span class="k">Shortcut Input</span> label and choose <span class="n"><span class="k">Amount</span>.</span><img src="img/amount.png?v=36d28491" width="800" height="291" loading="lazy" alt="Tap Shortcut Input, then choose Amount"></li></ol>
 
 <h3>Block 2: the code</h3>
 <ol><li>Search for <code>Scriptable</code> and add its action <span class="n"><span class="k">Run</span>.</span> The icon is dark.
 <p class="note">Do not take <span class="k">Run JavaScript on Web Page</span>. The name is similar, but it will not work.</p></li>
-<li>Tap <span class="k">saved script</span> and choose <span class="n"><span class="k">JavaScript code</span>.</span><img src="img/javascript-code.png" width="800" height="132" loading="lazy" alt="The action says Run JavaScript code"></li>
+<li>Tap <span class="k">saved script</span> and choose <span class="n"><span class="k">JavaScript code</span>.</span><img src="img/javascript-code.png?v=30df4986" width="800" height="132" loading="lazy" alt="The action says Run JavaScript code"></li>
 <li>Tap the small arrow next to <span class="k">JavaScript code</span> to open the code field. Paste this code there:<div class="code"><button type="button">Copy the payment code</button><textarea readonly spellcheck="false" aria-label="the payment code">const transactionAmount = `AMOUNT`;
 
 if (/\d/.test(transactionAmount)) {
@@ -473,9 +473,9 @@ if (/\d/.test(transactionAmount)) {
 Script.complete();</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div></li>
 <li>Find the first line of the code. Double-tap the word <code>AMOUNT</code> to select it:
 <pre><code>const transactionAmount = `<mark>AMOUNT</mark>`;</code></pre></li>
-<li>In the row above the keyboard, tap <span class="n"><span class="k">Text</span>.</span> This is the amount from block 1.<img src="img/text-button.png" width="800" height="203" loading="lazy" alt="The row above the keyboard with the Text button"></li>
-<li>Now the first line should look like this. The two <code>`</code> marks must stay.<img src="img/amount-after.png" width="1000" height="398" loading="lazy" alt="First line of the code: the Text label stands between two backtick marks"></li>
-<li>Scroll down below the code. <span class="k">Input Type</span> stays <span class="n"><span class="k">None</span>.</span> Turn off the two green switches.<img src="img/switches.png" width="800" height="354" loading="lazy" alt="Input Type is None. Turn the switches off"></li></ol>
+<li>In the row above the keyboard, tap <span class="n"><span class="k">Text</span>.</span> This is the amount from block 1.<img src="img/text-button.png?v=73159df4" width="800" height="203" loading="lazy" alt="The row above the keyboard with the Text button"></li>
+<li>Now the first line should look like this. The two <code>`</code> marks must stay.<img src="img/amount-after.png?v=4ce896e5" width="1000" height="398" loading="lazy" alt="First line of the code: the Text label stands between two backtick marks"></li>
+<li>Scroll down below the code. <span class="k">Input Type</span> stays <span class="n"><span class="k">None</span>.</span> Turn off the two green switches.<img src="img/switches.png?v=8c49dc6d" width="800" height="354" loading="lazy" alt="Input Type is None. Turn the switches off"></li></ol>
 
 <h3>Save</h3>
 <ol><li>Tap the blue check mark at the top.</li>
@@ -484,10 +484,10 @@ Script.complete();</textarea><p class="tip">Button does not work? Tap the code, 
 
 <section><div class="step"><b>3</b><h2>Put the widget on your screen</h2></div>
 <ol><li>Add the widget:
-<ul><li>Touch and hold the Home Screen.</li><li>Tap <span class="k">Edit</span> → <span class="k">Add Widget</span> → Scriptable.</li><li>Choose the small or the wide one.</li></ul><img src="img/widget.png" width="1080" height="372" loading="lazy" alt="Small and wide widget"></li>
+<ul><li>Touch and hold the Home Screen.</li><li>Tap <span class="k">Edit</span> → <span class="k">Add Widget</span> → Scriptable.</li><li>Choose the small or the wide one.</li></ul><img src="img/widget.png?v=054ee0e3" width="1080" height="372" loading="lazy" alt="Small and wide widget"></li>
 <li>Touch and hold the new widget, tap <span class="k">Edit Widget</span> and set:
 <ul><li><span class="k">Script</span> to <code>DailySpend</code></li><li><span class="k">When Interacting</span> to <span class="k">Run Script</span></li></ul>
-<img src="img/widget-settings.png" width="800" height="802" loading="lazy" alt="Script is DailySpend, When Interacting is Run Script"></li></ol></section>
+<img src="img/widget-settings.png?v=768e035f" width="800" height="802" loading="lazy" alt="Script is DailySpend, When Interacting is Run Script"></li></ol></section>
 
 <section><div class="step"><b>4</b><h2>Test it</h2></div>
 <p>Pay for something with your iPhone, then tap the widget. The red button should show this payment. The widget on your screen can take a few minutes to change.</p></section>
@@ -522,7 +522,7 @@ const show = n => {
   s.b.forEach(([w, line, c], i) => { const [fill, mark] = $('b' + i).children; fill.style.width = w + '%'; fill.style.background = colors[c]; mark.style.left = Math.min(99, Math.max(1, line)) + '%'; });
   tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
 };
-tabs.forEach((b, i) => b.addEventListener('click', () => show(i))); show(0);
+if (tabs.length) { tabs.forEach((b, i) => b.addEventListener('click', () => show(i))); show(0); }
 for (const box of document.querySelectorAll('.code')) {
   const button = box.querySelector('button'), area = box.querySelector('textarea'), label = button.textContent;
   button.addEventListener('click', async () => {
