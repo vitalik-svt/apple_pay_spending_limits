@@ -237,27 +237,33 @@ function label(parent, text, font, color) {
   return t;
 }
 
-// Slider: color = spent, vertical line = do not go past it today
+// Slider: color = spent, vertical line on top = do not go past it today
 function slider(parent, spent, plan, limit, width) {
-  const mark = 3, room = width - mark;
-  const x = Math.min(spent / limit, 1) * room;
-  const p = Math.min(plan / limit, 1) * room;
-  const fill = statusColor[statusOf(spent, plan, limit)]();
-  const track = new Color(&quot;#8E8E93&quot;, 0.3);
-  const line = parent.addStack();
-  line.centerAlignContent();
-  const part = (w, h, color) =&gt; {
-    if (w &lt; 1) return;
-    const seg = line.addStack();
-    seg.size = new Size(w, h);
-    seg.cornerRadius = Math.min(w, h) / 2;
-    seg.backgroundColor = color;
+  const height = 11, thick = 6, mark = 3, top = (height - thick) / 2;
+  const ctx = new DrawContext();
+  ctx.size = new Size(width, height);
+  ctx.opaque = false;
+  ctx.respectScreenScale = true;
+  const pill = (w, color) =&gt; {
+    const path = new Path();
+    path.addRoundedRect(new Rect(0, top, w, thick), thick / 2, thick / 2);
+    ctx.addPath(path);
+    ctx.setFillColor(color);
+    ctx.fillPath();
   };
-  part(Math.min(x, p), 6, fill);
-  part(p - x, 6, track);
-  part(mark, 11, Color.dynamic(Color.black(), Color.white()));
-  part(x - p, 6, fill);
-  part(room - Math.max(x, p), 6, track);
+  pill(width, new Color(&quot;#8E8E93&quot;, 0.3));
+  if (spent &gt; 0) pill(Math.max(thick, Math.min(spent / limit, 1) * width), statusColor[statusOf(spent, plan, limit)]());
+
+  const box = parent.addStack();
+  box.size = new Size(width, height);
+  box.backgroundImage = ctx.getImage();
+  const x = Math.min(plan / limit, 1) * (width - mark);
+  if (x &gt;= 1) box.addSpacer(x);
+  const line = box.addStack();
+  line.size = new Size(mark, height);
+  line.cornerRadius = mark / 2;
+  line.backgroundColor = Color.dynamic(Color.black(), Color.white());
+  box.addSpacer();
 }
 
 function row(parent, name, spent, plan, limit, width, size) {
