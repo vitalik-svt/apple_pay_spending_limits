@@ -23,11 +23,12 @@ button,.app{display:block;width:100%;min-height:48px;border:0;border-radius:12px
 <main>
 <h2>What it looks like</h2>
 <img src="img/widget.png" width="1080" height="372" alt="Small and wide widget. Today 45 dollars, 55 dollars left, with week and month below">
-<p><strong>The black line is your plan for today.</strong> It shows where you would be if you spent the same amount every day.</p>
+<p><strong>The black line means: try not to go past it today.</strong></p>
 <ul><li><strong>The color stops before the line:</strong> you spend slower than planned. Good.</li>
-<li><strong>The color goes past the line:</strong> you spend too fast. The limit will run out early.</li></ul>
-<img src="img/colors.png" width="1068" height="372" alt="Three widgets: on track in green, week too fast in orange, over the limit in red">
-<p><strong>Green:</strong> on track. <strong>Orange:</strong> too fast, or today’s limit is almost used. <strong>Red:</strong> over the limit.</p>
+<li><strong>The color goes past the line:</strong> you spend too fast.</li></ul>
+<p>In <strong>Today</strong>, the line moves left if you spent too much before. Stay before the line, and you will end the month within your limit.</p>
+<img src="img/colors.png" width="1068" height="372" alt="Three widgets: on track in green, too fast in orange, monthly limit reached in red">
+<p><strong>Green:</strong> on track. <strong>Orange:</strong> past the line, too fast. <strong>Red:</strong> over the limit.</p>
 
 <h2>How to use it</h2>
 <p><strong>1. Just pay with Apple Pay.</strong> The payment is saved for you. You do nothing.</p>
@@ -149,6 +150,14 @@ async function convertPending() {
   fm.writeString(FILE, JSON.stringify(items));
 }
 
+// Line for today: how much you can spend today and still end the month within the limit.
+// It moves left when you spent too much before. It never goes above the daily limit.
+function planForToday(spentBefore, now) {
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const daysLeft = daysInMonth - now.getDate() + 1;
+  return Math.max(0, Math.min(DAY_LIMIT, (LIMITS.month - spentBefore) / daysLeft));
+}
+
 function totals(now) {
   const y = now.getFullYear(), mo = now.getMonth(), d = now.getDate();
   const from = {
@@ -159,13 +168,14 @@ function totals(now) {
   const items = readAll();
   const value = x =&gt; (x.c === CURRENCY ? x.a : isConverted(x) ? x.g : 0);
   const sum = k =&gt; items.filter(x =&gt; x.t &gt;= from[k]).reduce((s, x) =&gt; s + value(x), 0);
+  const day = sum(&quot;day&quot;), month = sum(&quot;month&quot;);
   return {
-    day: sum(&quot;day&quot;), week: sum(&quot;week&quot;), month: sum(&quot;month&quot;),
+    day, week: sum(&quot;week&quot;), month, dayPlan: planForToday(month - day, now),
     other: items.filter(x =&gt; !value(x) &amp;&amp; x.t &gt;= from.month).length,
   };
 }
 
-// How much you can spend by the end of today to stay on track
+// Lines for week and month: where you would be with the same amount every day
 const PLAN = {
   week: DAY_LIMIT * (((today.getDay() + 6) % 7) + 1),
   month: DAY_LIMIT * today.getDate(),
@@ -183,8 +193,8 @@ function statusText(spent, plan, limit) {
 const fmt = n =&gt; String(Math.round(n));
 const left = (spent, limit) =&gt;
   spent &gt; limit ? &quot;Over by &quot; + fmt(spent - limit) + &quot; &quot; + SIGN : fmt(fmt(limit) - fmt(spent)) + &quot; &quot; + SIGN + &quot; left&quot;;
-const colorOf = (spent, limit) =&gt;
-  spent &gt; limit ? Color.red() : spent &gt; limit * 0.8 ? Color.orange() : Color.green();
+const dayText = s =&gt;
+  s.month &gt;= LIMITS.month ? &quot;Monthly limit reached&quot; : left(s.day, LIMITS.day);
 
 function label(parent, text, font, color) {
   const t = parent.addText(text);
@@ -195,22 +205,7 @@ function label(parent, text, font, color) {
   return t;
 }
 
-function bar(parent, spent, limit, width, height) {
-  const track = parent.addStack();
-  track.size = new Size(width, height);
-  track.cornerRadius = height / 2;
-  track.backgroundColor = new Color(&quot;#8E8E93&quot;, 0.25);
-  const share = Math.min(spent / limit, 1);
-  if (share &gt; 0) {
-    const fill = track.addStack();
-    fill.size = new Size(Math.max(height, width * share), height);
-    fill.cornerRadius = height / 2;
-    fill.backgroundColor = colorOf(spent, limit);
-  }
-  track.addSpacer();
-}
-
-// Slider: color = spent, vertical line = plan for today
+// Slider: color = spent, vertical line = do not go past it today
 function slider(parent, spent, plan, limit, width) {
   const mark = 3, room = width - mark;
   const x = Math.min(spent / limit, 1) * room;
@@ -345,7 +340,7 @@ function build(family) {
   }
   if (family === &quot;accessoryRectangular&quot;) {
     label(w, &quot;Today &quot; + fmt(s.day) + &quot; of &quot; + fmt(LIMITS.day), Font.semiboldSystemFont(15));
-    label(w, left(s.day, LIMITS.day), Font.systemFont(14));
+    label(w, dayText(s), Font.systemFont(14));
     label(w, &quot;Week &quot; + fmt(s.week) + &quot;/&quot; + fmt(LIMITS.week) + &quot; &quot; + statusSign[statusOf(s.week, PLAN.week, LIMITS.week)], Font.systemFont(14));
     return w;
   }
@@ -356,11 +351,10 @@ function build(family) {
   w.setPadding(12, 14, 12, 14);
   label(w, &quot;Today&quot;, Font.mediumSystemFont(12), Color.gray());
   label(w, fmt(s.day) + &quot; &quot; + SIGN, Font.boldSystemFont(26), s.day &gt; LIMITS.day ? Color.red() : null);
-  w.addSpacer(2);
-  bar(w, s.day, LIMITS.day, width, 6);
-  w.addSpacer(3);
+  slider(w, s.day, s.dayPlan, LIMITS.day, width);
+  w.addSpacer(1);
   const other = s.other &gt; 0 ? &quot; · no rate: &quot; + s.other : &quot;&quot;;
-  label(w, left(s.day, LIMITS.day) + other, Font.systemFont(12), Color.gray());
+  label(w, dayText(s) + other, Font.systemFont(12), Color.gray());
   w.addSpacer();
   if (small) {
     row(w, &quot;Week&quot;, s.week, PLAN.week, LIMITS.week, width, 11);
@@ -470,6 +464,7 @@ Script.complete();</textarea></div>
 <li>Online Apple Pay payments may not be saved. Sometimes a payment in a shop is missed too.</li>
 <li>Payments older than one year are deleted.</li>
 <li>If you delete Scriptable, you will probably lose your payment history.</li>
+<li>Changed the code, but the widget looks the same? Remove the widget and add it again. Your payments will stay.</li>
 <li>Button names can be a little different in your version of iOS.</li>
 </ul>
 </main>
