@@ -44,10 +44,10 @@ details{background:var(--soft);border-radius:20px;padding:4px 20px;margin:14px 0
 :focus-visible{outline:3px solid #0a5bd3;outline-offset:3px}
 @media(max-width:760px){.hero>div{grid-template-columns:minmax(0,1fr);padding:40px 20px;gap:32px}.read{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style></head><body>
+li pre,li pre code{font-size:13px;white-space:pre-wrap}</style></head><body>
 <header class="hero"><div>
 <div><h1>Apple Pay spending limits</h1><p>A free iPhone widget. Pay as usual and see how much you can still spend today, this week and this month.</p><a class="btn" href="#start">Set it up</a></div>
-<div class="phone"><img src="img/phone.jpg?v=75dcc438" width="1184" height="1190" alt="iPhone Home Screen with the widget among the apps"></div>
+<div class="phone"><img src="img/phone.jpg?v=f800f153" width="1184" height="1190" alt="iPhone Home Screen with the widget among the apps"></div>
 </div></header>
 <main>
 <section><h2>How to read it</h2>
@@ -293,7 +293,7 @@ function row(parent, name, spent, plan, limit, width, size) {
   label(line, name, Font.systemFont(size), Color.gray());
   line.addSpacer();
   label(line, fmt(spent) + &quot;/&quot; + fmt(limit), Font.semiboldSystemFont(size), st === &quot;ok&quot; ? null : statusColor[st]());
-  parent.addSpacer(2);
+  parent.addSpacer(1);
   slider(parent, spent, plan, limit, width);
 }
 
@@ -399,27 +399,39 @@ function build(family) {
     return w;
   }
 
+  // All content stands in one column in the middle, so left and right margins are always equal
   const small = family === &quot;small&quot;;
-  const width = small ? 126 : 280;
+  const size = Device.screenSize();
+  const screen = Math.min(size.width, size.height);
+  const phone = screen &lt;= 500;
+  const width = small ? (phone ? Math.round(screen * 0.313) : 126) : (phone ? Math.round(screen * 0.77) : 280);
+  const low = screen &lt; 390; // a small iPhone has less height
   w.backgroundColor = Color.dynamic(Color.white(), new Color(&quot;#1C1C1E&quot;));
-  w.setPadding(12, 14, 12, 14);
-  label(w, &quot;Today&quot;, Font.mediumSystemFont(12), Color.gray());
-  label(w, fmt(s.day) + &quot; &quot; + SIGN, Font.boldSystemFont(26), s.day &gt; LIMITS.day ? Color.red() : null);
-  slider(w, s.day, s.dayPlan, LIMITS.day, width);
-  w.addSpacer(1);
+  w.setPadding(low ? 11 : 13, 0, low ? 12 : 16, 0);
+  const middle = w.addStack();
+  middle.addSpacer();
+  const c = middle.addStack();
+  c.layoutVertically();
+  c.size = new Size(width, 0);
+  middle.addSpacer();
+
+  label(c, &quot;Today&quot;, Font.mediumSystemFont(12), Color.gray());
+  label(c, fmt(s.day) + &quot; &quot; + SIGN, Font.boldSystemFont(small ? 24 : 26), s.day &gt; LIMITS.day ? Color.red() : null);
+  slider(c, s.day, s.dayPlan, LIMITS.day, width);
+  c.addSpacer(1);
   const other = s.other &gt; 0 ? &quot; · no rate: &quot; + s.other : &quot;&quot;;
-  label(w, dayText(s) + other, Font.systemFont(12), Color.gray());
-  w.addSpacer();
+  label(c, dayText(s) + other, Font.systemFont(12), Color.gray());
+  c.addSpacer();
   if (small) {
-    row(w, &quot;Week&quot;, s.week, PLAN.week, LIMITS.week, width, 11);
-    w.addSpacer(3);
-    row(w, &quot;Month&quot;, s.month, PLAN.month, LIMITS.month, width, 11);
+    row(c, &quot;Week&quot;, s.week, PLAN.week, LIMITS.week, width, 11);
+    c.addSpacer(3);
+    row(c, &quot;Month&quot;, s.month, PLAN.month, LIMITS.month, width, 11);
   } else {
-    const cols = w.addStack();
+    const cols = c.addStack();
     const column = (name, key) =&gt; {
       const col = cols.addStack();
       col.layoutVertically();
-      row(col, name, s[key], PLAN[key], LIMITS[key], 132, 13);
+      row(col, name, s[key], PLAN[key], LIMITS[key], (width - 16) / 2, 13);
       col.addSpacer(2);
       label(col, statusText(s[key], PLAN[key], LIMITS[key]), Font.systemFont(11), Color.gray());
     };
@@ -494,7 +506,7 @@ Script.complete();</textarea><p class="tip">Button does not work? Tap the code, 
 
 <section><div class="step"><b>3</b><h2>Put the widget on your screen</h2></div>
 <ol><li>Add the widget:
-<ul><li>Touch and hold the Home Screen.</li><li>Tap <span class="k">Edit</span> → <span class="k">Add Widget</span> → Scriptable.</li><li>Choose the small or the wide one.</li></ul><img src="img/widget.png?v=054ee0e3" width="1080" height="372" loading="lazy" alt="Small and wide widget"></li>
+<ul><li>Touch and hold the Home Screen.</li><li>Tap <span class="k">Edit</span> → <span class="k">Add Widget</span> → Scriptable.</li><li>Choose the small or the wide one.</li></ul><img src="img/widget.png?v=89db7120" width="1080" height="372" loading="lazy" alt="Small and wide widget"></li>
 <li>Touch and hold the new widget, tap <span class="k">Edit Widget</span> and set:
 <ul><li><span class="k">Script</span> to <code>DailySpend</code></li><li><span class="k">When Interacting</span> to <span class="k">Run Script</span></li></ul>
 <img src="img/widget-settings.png?v=768e035f" width="800" height="802" loading="lazy" alt="Script is DailySpend, When Interacting is Run Script"></li></ol></section>
