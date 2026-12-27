@@ -63,7 +63,7 @@ li pre,li pre code{font-size:13px;white-space:pre-wrap}</style></head><body>
 
 <section><h2>How to use it</h2>
 <div class="two"><div class="easy"><h3>Just pay</h3><p>Just pay with Apple Pay.</p><p>…</p><p><strong>That’s it!</strong></p></div>
-<div><h3>Tap the widget</h3><p>Add cash or other payments by hand, or delete the last one.</p><img src="img/add-payment.png?v=eb1c5c63" width="656" height="840" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></div></div></section>
+<div><h3>Enter manually if needed</h3><p>Tap the widget to add cash or other payments, or to delete the last one.</p><img src="img/add-payment.png?v=eb1c5c63" width="656" height="840" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></div></div></section>
 
 <section id="start"><h2>What you need</h2>
 <ul><li>iPhone with Apple Pay and <strong>iOS 17 or later</strong>. Check it in <span class="k">Settings</span> → <span class="k">General</span> → <span class="n"><span class="k">About</span>.</span></li>
@@ -245,8 +245,13 @@ function statusText(spent, plan, limit) {
 const fmt = n =&gt; String(Math.round(n));
 const left = (spent, limit) =&gt;
   spent &gt; limit ? &quot;Over by &quot; + fmt(spent - limit) + &quot; &quot; + SIGN : fmt(fmt(limit) - fmt(spent)) + &quot; &quot; + SIGN + &quot; left&quot;;
-const dayText = s =&gt;
-  s.month &gt;= LIMITS.month ? &quot;Monthly limit reached&quot; : left(s.day, LIMITS.day);
+function dayText(s) {
+  if (s.month &gt;= LIMITS.month) return &quot;Monthly limit reached&quot;;
+  // Near the end of the month there can be less left for the month than for the day
+  const monthLeft = LIMITS.month - s.month;
+  if (s.day &lt;= LIMITS.day &amp;&amp; monthLeft &lt; LIMITS.day - s.day) return fmt(monthLeft) + &quot; &quot; + SIGN + &quot; left this month&quot;;
+  return left(s.day, LIMITS.day);
+}
 
 function label(parent, text, font, color) {
   const t = parent.addText(text);
@@ -327,6 +332,12 @@ async function checkCurrency() {
   return unknown.length ? &quot;No rate found. Check the currency code: &quot; + unknown.join(&quot;, &quot;) : &quot;&quot;;
 }
 
+// Show the new numbers now. The widget on the Home Screen changes later, when iOS updates it
+async function showWidget() {
+  Script.setWidget(build(&quot;small&quot;));
+  await build(&quot;medium&quot;).presentMedium();
+}
+
 // Opens when you tap the widget: add a payment or delete the last one
 async function openAddDialog() {
   let hint = await checkCurrency();
@@ -355,7 +366,8 @@ async function openAddDialog() {
       confirm.addCancelAction(&quot;Cancel&quot;);
       if ((await confirm.presentAlert()) === 0) {
         fm.writeString(FILE, JSON.stringify(readAll().filter(x =&gt; !(x.t === last.t &amp;&amp; x.a === last.a))));
-        hint = &quot;Deleted: &quot; + lastText;
+        await showWidget();
+        return;
       }
       continue;
     }
@@ -367,7 +379,7 @@ async function openAddDialog() {
     }
     fm.writeString(FILE, JSON.stringify(readAll().concat({ t: Date.now(), a: amount, c: currencies[choice], m: &quot;&quot; })));
     await convertPending();
-    await build(&quot;medium&quot;).presentMedium();
+    await showWidget();
     return;
   }
 }
