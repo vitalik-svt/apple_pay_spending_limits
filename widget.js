@@ -2,11 +2,11 @@
 // ---------- SETTINGS: change these ----------
 let DAY_LIMIT = 100;   // how much you want to spend per day
 let CURRENCY = "USD";  // your currency
-let BUTTONS = ["USD", "EUR"];  // more currency buttons in the "Add a payment" window. Your currency is always first
+let BUTTONS = ["USD", "EUR"];  // currencies for payments you add by hand. Your currency is always first
 // All codes and countries: https://www.exchangerate-api.com/docs/supported-currencies
 // --------------------------------------------
 
-const VERSION = 3;
+const VERSION = 4;
 // The short script downloads this file and gives it your settings. If you copied the full code, there are no updates
 const CAN_UPDATE = typeof settings !== "undefined";
 if (CAN_UPDATE) ({ DAY_LIMIT, CURRENCY, BUTTONS } = settings);
@@ -56,7 +56,7 @@ const UPDATE = fm.joinPath(fm.documentsDirectory(), "apple-pay-update.json");
 const CODE = fm.joinPath(fm.documentsDirectory(), "apple-pay-widget.txt");
 const OLD_CODE = fm.joinPath(fm.documentsDirectory(), "apple-pay-widget-old.txt");
 
-// The last answer from the site: { t, version, text }
+// The last answer from the site: { t, version }
 function readUpdate() {
   try {
     return JSON.parse(fm.readString(UPDATE)) || {};
@@ -74,9 +74,9 @@ async function checkUpdate(hours) {
   try {
     const request = new Request(SITE + "version.json?t=" + Date.now());
     request.timeoutInterval = 5;
-    const { version, text } = await request.loadJSON();
+    const { version } = await request.loadJSON();
     if (!(version > 0)) throw new Error("Wrong answer");
-    fm.writeString(UPDATE, JSON.stringify({ t: Date.now(), version, text: String(text || "").slice(0, 100) }));
+    fm.writeString(UPDATE, JSON.stringify({ t: Date.now(), version }));
   } catch (e) {
     // No internet: ask again in an hour
     fm.writeString(UPDATE, JSON.stringify(Object.assign(saved, { t: Date.now() - 23 * 3600000 })));
@@ -326,11 +326,9 @@ async function openAddDialog() {
     const last = items[items.length - 1];
     const lastText = last ? last.a + " " + last.c : "";
     const alert = new Alert();
-    alert.title = "Add a payment";
     const update = hasUpdate();
-    if (update && !hint) hint = "New version. " + readUpdate().text;
     if (hint) alert.message = hint;
-    const field = alert.addTextField("Amount", "");
+    const field = alert.addTextField("Enter amount", "");
     if (field && field.setDecimalPadKeyboard) field.setDecimalPadKeyboard();
     const currencies = ADD_IN;
     for (const c of currencies) alert.addAction("Add in " + (CURRENCIES[c] || c) + " (" + c + ")");
@@ -370,7 +368,7 @@ async function openAddDialog() {
 
     const amount = parseAmount(alert.textFieldValue(0), currencies[choice]);
     if (amount === null) {
-      hint = "Please enter a number";
+      hint = ""; // no number: just show the window again
       continue;
     }
     fm.writeString(FILE, JSON.stringify(readAll().concat({ t: Date.now(), a: amount, c: currencies[choice], m: "" })));

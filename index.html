@@ -63,7 +63,7 @@ li pre,li pre code{font-size:13px;white-space:pre-wrap}li h3{margin:22px 0 4px}d
 
 <section><h2>How to use it</h2>
 <div class="two"><div class="easy"><h3>Just pay</h3><p>Just pay in a shop with Apple Pay.</p><p>…</p><p><strong>That’s it!</strong></p></div>
-<div><h3>Enter manually if needed</h3><p>Tap the widget to add online payments or cash, or to delete the last one.</p><img src="img/add-payment.png?v=0f23c896" width="656" height="732" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></div></div></section>
+<div><h3>Enter manually if needed</h3><p>Tap the widget to add online payments or cash, or to delete the last one.</p><img src="img/add-payment.png?v=52cfcac4" width="656" height="668" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></div></div></section>
 
 <section id="start"><h2>What you need</h2>
 <ul><li>iPhone with Apple Pay and <strong>iOS 17 or later</strong>. Check it in <span class="k">Settings</span> → <span class="k">General</span> → <span class="n"><span class="k">About</span>.</span></li>
@@ -81,7 +81,7 @@ li pre,li pre code{font-size:13px;white-space:pre-wrap}li h3{margin:22px 0 4px}d
 // ---------- SETTINGS: change these ----------
 let DAY_LIMIT = 100;   // how much you want to spend per day
 let CURRENCY = &quot;USD&quot;;  // your currency
-let BUTTONS = [&quot;USD&quot;, &quot;EUR&quot;];  // more currency buttons in the &quot;Add a payment&quot; window. Your currency is always first
+let BUTTONS = [&quot;USD&quot;, &quot;EUR&quot;];  // currencies for payments you add by hand. Your currency is always first
 // All codes and countries: https://www.exchangerate-api.com/docs/supported-currencies
 // --------------------------------------------
 
@@ -127,7 +127,7 @@ try {
 }</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div>
 <p><strong>How to update later:</strong></p>
 <ul><li>The widget shows <strong>Tap to update!</strong> Tap it.</li><li>You will see one more button, <span class="k">🔄 Update the widget!</span> Tap it to get the current code.</li></ul>
-<img src="img/update.png?v=40418319" width="1074" height="906" loading="lazy" alt="The widget with the text Tap to update, and the window with the button Update the widget">
+<img src="img/update.png?v=6ba73ff5" width="1074" height="792" loading="lazy" alt="The widget with the text Tap to update, and the window with the button Update the widget">
 <details><summary>Without updates</summary>
 <p>We recommend the code with updates above. But if you want full control over updates, copy the current version here and update it yourself.</p>
 <div class="code"><button type="button">Copy the full code</button><textarea id="full" readonly spellcheck="false" aria-label="the full code">Loading…</textarea><p class="tip">This is the file <a href="widget.js">widget.js</a>.</p></div></details></li>
@@ -138,7 +138,7 @@ let BUTTONS = ["USD", "EUR"];</code></pre>
 <ul><li><code>DAY_LIMIT</code> is how much you want to spend per day. The week and month limits are counted for you.</li>
 <li><code>CURRENCY</code> is <code>USD</code> by default. You can change it to any code <a href="https://www.exchangerate-api.com/docs/supported-currencies">from this list</a>.<span class="url">https://www.exchangerate-api.com/docs/supported-currencies</span></li>
 <li><code>BUTTONS</code> are the currencies you can choose when you add a payment by hand. Use codes from the same list. Your own currency is always the first button.</li></ul></li>
-<li><strong>Short test:</strong> run the script. The first time it needs internet. You should see the window <span class="n"><span class="k">Add a payment</span>.</span> Tap <span class="n"><span class="k">Close</span>.</span></li></ol></section>
+<li><strong>Short test:</strong> run the script. The first time it needs internet. You should see the field <span class="k">Enter amount</span> and some buttons. Tap <span class="n"><span class="k">Close</span>.</span></li></ol></section>
 
 <section><div class="step"><b>2</b><h2>Save payments automatically</h2></div>
 <p>You will build an automation with two blocks:</p>
