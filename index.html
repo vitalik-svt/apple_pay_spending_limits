@@ -44,7 +44,7 @@ details{background:var(--soft);border-radius:20px;padding:4px 20px;margin:14px 0
 :focus-visible{outline:3px solid #0a5bd3;outline-offset:3px}
 @media(max-width:760px){.hero>div{grid-template-columns:minmax(0,1fr);padding:40px 20px;gap:32px}.read{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-li pre,li pre code{font-size:13px;white-space:pre-wrap}</style></head><body>
+li pre,li pre code{font-size:13px;white-space:pre-wrap}li .src{margin-top:14px}li pre#full{white-space:pre;overflow:auto;max-height:340px;background:var(--paper,#fff);margin-bottom:0}</style></head><body>
 <header class="hero"><div>
 <div><h1>Apple Pay spending limits</h1><p>A free iPhone widget. Pay as usual and see how much you can still spend today, this week and this month.</p><a class="btn" href="#start">Set it up</a></div>
 <div class="phone"><img src="img/phone.jpg?v=a111e900" width="1184" height="1190" alt="iPhone Home Screen with the widget among the apps"></div>
@@ -113,7 +113,8 @@ try {
     await download();
     await run(newCode);
   }
-}</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div></li>
+}</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div>
+<details class="src"><summary>See the full code of the widget</summary><p>Do not copy it. Your script downloads this file by itself: <a href="widget.js">widget.js</a></p><pre id="full" tabindex="0">Loading…</pre></details></li>
 <li>Change the settings at the top of the code:
 <pre><code>const DAY_LIMIT = 100;
 const CURRENCY = "USD";
@@ -202,6 +203,9 @@ Script.complete();</textarea><p class="tip">Button does not work? Tap the code, 
 <li>The script goes online only to download exchange rates and new versions of the widget. Your payments are not in these requests.</li></ul></details></section>
 </main>
 <script>
+// The full code is always read from the same file that the widget downloads
+fetch('widget.js', { cache: 'no-cache' }).then(r => r.ok ? r.text() : Promise.reject()).then(t => { document.getElementById('full').textContent = t; })
+  .catch(() => { document.getElementById('full').textContent = 'Could not load the code. Open the link above.'; });
 {
 const states = [
   { amt: '45 $', left: '55 $ left', b: [[45,100,'g'],[36,86,'g'],[66,84,'g']], t: ['255/700','2055/3100'], say: 'The color is before the black line. You are fine.' },
