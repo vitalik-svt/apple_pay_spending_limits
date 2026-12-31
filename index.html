@@ -44,7 +44,7 @@ details{background:var(--soft);border-radius:20px;padding:4px 20px;margin:14px 0
 :focus-visible{outline:3px solid #0a5bd3;outline-offset:3px}
 @media(max-width:760px){.hero>div{grid-template-columns:minmax(0,1fr);padding:40px 20px;gap:32px}.read{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-li pre,li pre code{font-size:13px;white-space:pre-wrap}li h3{margin:22px 0 4px}</style></head><body>
+li pre,li pre code{font-size:13px;white-space:pre-wrap}li h3{margin:22px 0 4px}details textarea{background:var(--bg)}</style></head><body>
 <header class="hero"><div>
 <div><h1>Apple Pay spending limits</h1><p>A free iPhone widget. Pay as usual and see how much you can still spend today, this week and this month.</p><a class="btn" href="#start">Set it up</a></div>
 <div class="phone"><img src="img/phone.jpg?v=a12dd4c7" width="1184" height="908" alt="iPhone Home Screen with the widget among the apps"></div>
@@ -74,9 +74,9 @@ li pre,li pre code{font-size:13px;white-space:pre-wrap}li h3{margin:22px 0 4px}<
 <section><div class="step"><b>1</b><h2>Add the widget code</h2></div>
 <ol><li>Install <a href="https://apps.apple.com/app/scriptable/id1405459188">Scriptable</a> from the App Store.<span class="url">https://apps.apple.com/app/scriptable/id1405459188</span></li>
 <li>Open it, tap <span class="k">+</span> and name the script <span class="n"><code>DailySpend</code>.</span></li>
-<li>Copy <strong>one</strong> of these two codes and paste it into the script:
+<li>Copy the code and paste it into the script:
 <h3>With updates</h3>
-<p>When there is a new version, you will see a button. Tap it, and the widget is updated.</p>
+<p>When there is a new version, you will see a button. The widget is updated <strong>only when you tap it</strong>. We never update anything by ourselves.</p>
 <div class="code"><button type="button">Copy the code with updates</button><textarea readonly spellcheck="false" aria-label="the code with updates">// Apple Pay spending limits: a widget for Scriptable
 // ---------- SETTINGS: change these ----------
 let DAY_LIMIT = 100;   // how much you want to spend per day
@@ -108,18 +108,26 @@ if (!files.fileExists(newCode)) await download();
 try {
   await run(newCode);
 } catch (error) {
-  // The new version does not work: use the old one, or download it again
+  // The new version does not work: use the old one, or ask to download it again
   console.error(error);
   if (files.fileExists(oldCode)) {
     await run(oldCode);
   } else {
-    await download();
-    await run(newCode);
+    if (config.runsInWidget) throw error;
+    const question = new Alert();
+    question.title = &quot;The widget does not work&quot;;
+    question.message = &quot;Download it again? Your payments will stay.&quot;;
+    question.addAction(&quot;Download again&quot;);
+    question.addCancelAction(&quot;Cancel&quot;);
+    if ((await question.presentAlert()) === 0) {
+      await download();
+      await run(newCode);
+    }
   }
 }</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div>
-<h3>Without updates</h3>
-<p>The full code of the current version. It never changes by itself. To update, copy it again.</p>
-<div class="code"><button type="button">Copy the full code</button><textarea id="full" readonly spellcheck="false" aria-label="the full code">Loading…</textarea><p class="tip">This is the file <a href="widget.js">widget.js</a>.</p></div></li>
+<details><summary>Without updates</summary>
+<p>We recommend the code with updates above. But if you want full control over updates, copy the current version here and update it yourself.</p>
+<div class="code"><button type="button">Copy the full code</button><textarea id="full" readonly spellcheck="false" aria-label="the full code">Loading…</textarea><p class="tip">This is the file <a href="widget.js">widget.js</a>.</p></div></details></li>
 <li>Change the settings at the top of the code:
 <pre><code>let DAY_LIMIT = 100;
 let CURRENCY = "USD";
