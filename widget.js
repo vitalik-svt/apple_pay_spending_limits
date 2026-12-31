@@ -1,7 +1,15 @@
-// Apple Pay spending limits: the code of the widget.
-// Do not copy this file. The script DailySpend downloads it.
-const VERSION = 1;
-const { DAY_LIMIT, CURRENCY, BUTTONS } = settings;
+// Apple Pay spending limits: a widget for Scriptable
+// ---------- SETTINGS: change these ----------
+let DAY_LIMIT = 100;   // how much you want to spend per day
+let CURRENCY = "USD";  // your currency
+let BUTTONS = ["USD", "EUR"];  // more currency buttons in the "Add a payment" window. Your currency is always first
+// All codes and countries: https://www.exchangerate-api.com/docs/supported-currencies
+// --------------------------------------------
+
+const VERSION = 2;
+// The short script downloads this file and gives it your settings. If you copied the full code, there are no updates
+const CAN_UPDATE = typeof settings !== "undefined";
+if (CAN_UPDATE) ({ DAY_LIMIT, CURRENCY, BUTTONS } = settings);
 
 // Currencies with exchange rates: code and sign. You do not need to change this list
 const CURRENCIES = {
@@ -56,10 +64,11 @@ function readUpdate() {
     return {};
   }
 }
-const hasUpdate = () => readUpdate().version > VERSION;
+const hasUpdate = () => CAN_UPDATE && readUpdate().version > VERSION;
 
 // Ask the site for the number of the last version. Nothing about you or your payments is sent
 async function checkUpdate(hours) {
+  if (!CAN_UPDATE) return;
   const saved = readUpdate();
   if (saved.t && Date.now() - saved.t < hours * 3600000) return;
   try {

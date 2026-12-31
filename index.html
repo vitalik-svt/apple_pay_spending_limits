@@ -44,10 +44,10 @@ details{background:var(--soft);border-radius:20px;padding:4px 20px;margin:14px 0
 :focus-visible{outline:3px solid #0a5bd3;outline-offset:3px}
 @media(max-width:760px){.hero>div{grid-template-columns:minmax(0,1fr);padding:40px 20px;gap:32px}.read{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-li pre,li pre code{font-size:13px;white-space:pre-wrap}li .src{margin-top:14px}li pre#full{white-space:pre;overflow:auto;max-height:340px;background:var(--paper,#fff);margin-bottom:0}</style></head><body>
+li pre,li pre code{font-size:13px;white-space:pre-wrap}li h3{margin:22px 0 4px}</style></head><body>
 <header class="hero"><div>
 <div><h1>Apple Pay spending limits</h1><p>A free iPhone widget. Pay as usual and see how much you can still spend today, this week and this month.</p><a class="btn" href="#start">Set it up</a></div>
-<div class="phone"><img src="img/phone.jpg?v=a111e900" width="1184" height="1190" alt="iPhone Home Screen with the widget among the apps"></div>
+<div class="phone"><img src="img/phone.jpg?v=a12dd4c7" width="1184" height="908" alt="iPhone Home Screen with the widget among the apps"></div>
 </div></header>
 <main>
 <section><h2>How to read it</h2>
@@ -74,11 +74,14 @@ li pre,li pre code{font-size:13px;white-space:pre-wrap}li .src{margin-top:14px}l
 <section><div class="step"><b>1</b><h2>Add the widget code</h2></div>
 <ol><li>Install <a href="https://apps.apple.com/app/scriptable/id1405459188">Scriptable</a> from the App Store.<span class="url">https://apps.apple.com/app/scriptable/id1405459188</span></li>
 <li>Open it, tap <span class="k">+</span> and name the script <span class="n"><code>DailySpend</code>.</span></li>
-<li>Copy this code and paste it into the script:<div class="code"><button type="button">Copy the widget code</button><textarea readonly spellcheck="false" aria-label="the widget code">// Apple Pay spending limits: a widget for Scriptable
+<li>Copy <strong>one</strong> of these two codes and paste it into the script:
+<h3>With updates</h3>
+<p>When there is a new version, you will see a button. Tap it, and the widget is updated.</p>
+<div class="code"><button type="button">Copy the code with updates</button><textarea readonly spellcheck="false" aria-label="the code with updates">// Apple Pay spending limits: a widget for Scriptable
 // ---------- SETTINGS: change these ----------
-const DAY_LIMIT = 100;   // how much you want to spend per day
-const CURRENCY = &quot;USD&quot;;  // your currency
-const BUTTONS = [&quot;USD&quot;, &quot;EUR&quot;];  // more currency buttons in the &quot;Add a payment&quot; window. Your currency is always first
+let DAY_LIMIT = 100;   // how much you want to spend per day
+let CURRENCY = &quot;USD&quot;;  // your currency
+let BUTTONS = [&quot;USD&quot;, &quot;EUR&quot;];  // more currency buttons in the &quot;Add a payment&quot; window. Your currency is always first
 // All codes and countries: https://www.exchangerate-api.com/docs/supported-currencies
 // --------------------------------------------
 
@@ -114,11 +117,13 @@ try {
     await run(newCode);
   }
 }</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div>
-<details class="src"><summary>See the full code of the widget</summary><p>Do not copy it. Your script downloads this file by itself: <a href="widget.js">widget.js</a></p><pre id="full" tabindex="0">Loading…</pre></details></li>
+<h3>Without updates</h3>
+<p>The full code of the current version. It never changes by itself. To update, copy it again.</p>
+<div class="code"><button type="button">Copy the full code</button><textarea id="full" readonly spellcheck="false" aria-label="the full code">Loading…</textarea><p class="tip">This is the file <a href="widget.js">widget.js</a>.</p></div></li>
 <li>Change the settings at the top of the code:
-<pre><code>const DAY_LIMIT = 100;
-const CURRENCY = "USD";
-const BUTTONS = ["USD", "EUR"];</code></pre>
+<pre><code>let DAY_LIMIT = 100;
+let CURRENCY = "USD";
+let BUTTONS = ["USD", "EUR"];</code></pre>
 <ul><li><code>DAY_LIMIT</code> is how much you want to spend per day. The week and month limits are counted for you.</li>
 <li><code>CURRENCY</code> is <code>USD</code> by default. You can change it to any code <a href="https://www.exchangerate-api.com/docs/supported-currencies">from this list</a>.<span class="url">https://www.exchangerate-api.com/docs/supported-currencies</span></li>
 <li><code>BUTTONS</code> are the currencies you can choose when you add a payment by hand. Use codes from the same list. Your own currency is always the first button.</li></ul></li>
@@ -183,7 +188,7 @@ Script.complete();</textarea><p class="tip">Button does not work? Tap the code, 
 <details><summary>I changed the settings, but the widget looks the same</summary><p>Remove the widget and add it again. Your payments will stay.</p></details>
 <details><summary>Does it count online payments?</summary><p>No, only payments in a shop, when you hold your iPhone near the terminal. For payments on websites and in apps, tap the widget and add them by hand.</p></details>
 <details><summary>A payment in a shop is missing</summary><p>Sometimes Wallet sends the amount too late, or does not send it. Tap the widget and add it by hand.</p></details>
-<details><summary>How do I update the widget?</summary><p>When there is a new version, you will see <strong>Tap to update</strong> on the widget. Tap it, then tap <span class="n"><span class="k">Update the widget</span>.</span> Your settings and payments will stay.</p></details>
+<details><summary>How do I update the widget?</summary><p>When there is a new version, you will see <strong>Tap to update</strong> on the widget. Tap it, then tap <span class="n"><span class="k">Update the widget</span>.</span> Your settings and payments will stay.</p><p>If you copied the full code, copy it again and change the settings again.</p></details>
 <details><summary>When do the limits start again?</summary><p>Every day at midnight, every Monday, and on the 1st of every month.</p></details>
 <details><summary>Can I see all my payments?</summary><p>Yes. In Scriptable, make one more script, name it <span class="n"><code>SpendHistory</code>,</span> paste this code and run it:</p><div class="code"><button type="button">Copy the history code</button><textarea readonly spellcheck="false" aria-label="the history code">const fm = FileManager.local();
 const path = fm.joinPath(fm.documentsDirectory(), &quot;apple-pay-limits.json&quot;);
@@ -200,12 +205,12 @@ Script.complete();</textarea><p class="tip">Button does not work? Tap the code, 
 <details><summary>What if I delete Scriptable?</summary><p>You will probably lose your payment history.</p></details>
 <details><summary>Is my data sent anywhere?</summary><p>No.</p><ul><li>Your iPhone gives the script only one thing: the amount, for example <span class="n"><code>12.50 $</code>.</span> No card number, no shop name, no balance.</li>
 <li>The amounts are saved only on your iPhone, inside Scriptable.</li>
-<li>The script goes online only to download exchange rates and new versions of the widget. Your payments are not in these requests.</li></ul></details></section>
+<li>The script goes online only to download exchange rates and, if you use the code with updates, the code of the widget. Your payments are not in these requests.</li></ul></details></section>
 </main>
 <script>
-// The full code is always read from the same file that the widget downloads
-fetch('widget.js', { cache: 'no-cache' }).then(r => r.ok ? r.text() : Promise.reject()).then(t => { document.getElementById('full').textContent = t; })
-  .catch(() => { document.getElementById('full').textContent = 'Could not load the code. Open the link above.'; });
+// The full code is always read from the file that the short code downloads
+fetch('widget.js', { cache: 'no-cache' }).then(r => r.ok ? r.text() : Promise.reject()).then(t => { document.getElementById('full').value = t.trim(); })
+  .catch(() => { document.getElementById('full').value = 'Could not load the code. Open the link below.'; });
 {
 const states = [
   { amt: '45 $', left: '55 $ left', b: [[45,100,'g'],[36,86,'g'],[66,84,'g']], t: ['255/700','2055/3100'], say: 'The color is before the black line. You are fine.' },
