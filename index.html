@@ -44,7 +44,7 @@ details{background:var(--soft);border-radius:20px;padding:4px 20px;margin:14px 0
 :focus-visible{outline:3px solid #0a5bd3;outline-offset:3px}
 @media(max-width:760px){.hero>div{grid-template-columns:minmax(0,1fr);padding:40px 20px;gap:32px}.read{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-li pre,li pre code{font-size:13px;white-space:pre-wrap}li h3{margin:22px 0 4px}details textarea{background:var(--bg)}</style></head><body>
+li pre,li pre code{font-size:13px;white-space:pre-wrap}li h3{margin:22px 0 4px}details textarea{background:var(--bg)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;margin:12px 0 18px}.pair figure{margin:0}.pair figcaption{font-size:18px;color:var(--ink);margin:0 0 10px}.pair img{width:100%;max-width:none;height:auto;margin:0}@media(max-width:560px){.pair{grid-template-columns:1fr}}</style></head><body>
 <header class="hero"><div>
 <div><h1>Apple Pay spending limits</h1><p>A free iPhone widget. Pay as usual and see how much you can still spend today, this week and this month.</p><a class="btn" href="#start">Set it up</a></div>
 <div class="phone"><img src="img/phone.jpg?v=a12dd4c7" width="1184" height="908" alt="iPhone Home Screen with the widget among the apps"></div>
@@ -75,8 +75,8 @@ li pre,li pre code{font-size:13px;white-space:pre-wrap}li h3{margin:22px 0 4px}d
 <ol><li>Install <a href="https://apps.apple.com/app/scriptable/id1405459188">Scriptable</a> from the App Store.<span class="url">https://apps.apple.com/app/scriptable/id1405459188</span></li>
 <li>Open it, tap <span class="k">+</span> and name the script <span class="n"><code>DailySpend</code>.</span></li>
 <li>Copy the code and paste it into the script:
-<h3>With updates</h3>
-<p>When there is a new version, you will see a button. The widget is updated <strong>only when you tap it</strong>. We never update anything by ourselves.</p>
+<h3>With updates (recommended)</h3>
+<p>The widget tells you when there is a new version. You choose when to update. Nothing changes without your tap.</p>
 <div class="code"><button type="button">Copy the code with updates</button><textarea readonly spellcheck="false" aria-label="the code with updates">// Apple Pay spending limits: a widget for Scriptable
 // ---------- SETTINGS: change these ----------
 let DAY_LIMIT = 100;   // how much you want to spend per day
@@ -125,11 +125,11 @@ try {
     }
   }
 }</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div>
-<p><strong>How to update later:</strong></p>
-<ul><li>The widget shows <strong>Tap to update!</strong> Tap it.</li><li>You will see one more button, <span class="k">🔄 Update the widget!</span> Tap it to get the current code.</li></ul>
-<img src="img/update.png?v=6ba73ff5" width="1074" height="792" loading="lazy" alt="The widget with the text Tap to update, and the window with the button Update the widget">
+<h3>When there is a new version</h3>
+<div class="pair"><figure><figcaption><b>1.</b> You will see <strong>Tap to update!</strong> Tap the widget.</figcaption><img src="img/update.png?v=d24c3e3c" width="680" height="660" loading="lazy" alt="The widget with the text Tap to update"></figure>
+<figure><figcaption><b>2.</b> Tap <strong>🔄 Update the widget!</strong> Your settings and payments will stay.</figcaption><img src="img/update-window.png?v=6748d300" width="680" height="660" loading="lazy" alt="The window with the button Update the widget"></figure></div>
 <details><summary>Without updates</summary>
-<p>We recommend the code with updates above. But if you want full control over updates, copy the current version here and update it yourself.</p>
+<p>This is the full code of the widget. It will not tell you about new versions. <strong>The code on this page is always the newest one.</strong> To update, come back here and copy it again.</p>
 <div class="code"><button type="button">Copy the full code</button><textarea id="full" readonly spellcheck="false" aria-label="the full code">Loading…</textarea><p class="tip">This is the file <a href="widget.js">widget.js</a>.</p></div></details></li>
 <li>Change the settings at the top of the code:
 <pre><code>let DAY_LIMIT = 100;
