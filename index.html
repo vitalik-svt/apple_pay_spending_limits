@@ -62,8 +62,8 @@ li pre,li pre code{font-size:13px;white-space:pre-wrap}</style></head><body>
 <dt><span class="k">Month</span></dt><dd>Your plan from the 1st to today. With a limit of 100 a day, on the 10th the line is at 1000.</dd></dl></div></div></section>
 
 <section><h2>How to use it</h2>
-<div class="two"><div class="easy"><h3>Just pay</h3><p>Just pay with Apple Pay.</p><p>…</p><p><strong>That’s it!</strong></p></div>
-<div><h3>Enter manually if needed</h3><p>Tap the widget to add cash or other payments, or to delete the last one.</p><img src="img/add-payment.png?v=eb1c5c63" width="656" height="840" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></div></div></section>
+<div class="two"><div class="easy"><h3>Just pay</h3><p>Just pay in a shop with Apple Pay.</p><p>…</p><p><strong>That’s it!</strong></p></div>
+<div><h3>Enter manually if needed</h3><p>Tap the widget to add online payments or cash, or to delete the last one.</p><img src="img/add-payment.png?v=eb1c5c63" width="656" height="840" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></div></div></section>
 
 <section id="start"><h2>What you need</h2>
 <ul><li>iPhone with Apple Pay and <strong>iOS 17 or later</strong>. Check it in <span class="k">Settings</span> → <span class="k">General</span> → <span class="n"><span class="k">About</span>.</span></li>
@@ -528,7 +528,8 @@ Script.complete();</textarea><p class="tip">Button does not work? Tap the code, 
 
 <section><h2>Questions</h2>
 <details><summary>I changed the code, but the widget looks the same</summary><p>Remove the widget and add it again. Your payments will stay.</p></details>
-<details><summary>A payment is missing</summary><p>Sometimes Wallet sends the amount too late, or does not send it. This is common for online payments. Tap the widget and add it by hand.</p></details>
+<details><summary>Does it count online payments?</summary><p>No, only payments in a shop, when you hold your iPhone near the terminal. For payments on websites and in apps, tap the widget and add them by hand.</p></details>
+<details><summary>A payment in a shop is missing</summary><p>Sometimes Wallet sends the amount too late, or does not send it. Tap the widget and add it by hand.</p></details>
 <details><summary>When do the limits start again?</summary><p>Every day at midnight, every Monday, and on the 1st of every month.</p></details>
 <details><summary>Can I see all my payments?</summary><p>Yes. In Scriptable, make one more script, name it <span class="n"><code>SpendHistory</code>,</span> paste this code and run it:</p><div class="code"><button type="button">Copy the history code</button><textarea readonly spellcheck="false" aria-label="the history code">const fm = FileManager.local();
 const path = fm.joinPath(fm.documentsDirectory(), &quot;apple-pay-limits.json&quot;);
