@@ -82,386 +82,38 @@ const BUTTONS = [&quot;USD&quot;, &quot;EUR&quot;];  // more currency buttons in
 // All codes and countries: https://www.exchangerate-api.com/docs/supported-currencies
 // --------------------------------------------
 
-// Currencies with exchange rates: code and sign. You do not need to change this list
-const CURRENCIES = {
-  AED: &quot;AED&quot;, AFN: &quot;؋&quot;, ALL: &quot;ALL&quot;, AMD: &quot;֏&quot;, ANG: &quot;ANG&quot;, AOA: &quot;Kz&quot;, ARS: &quot;$&quot;, AUD: &quot;$&quot;,
-  AWG: &quot;AWG&quot;, AZN: &quot;₼&quot;, BAM: &quot;KM&quot;, BBD: &quot;$&quot;, BDT: &quot;৳&quot;, BGN: &quot;лв&quot;, BHD: &quot;BHD&quot;, BIF: &quot;BIF&quot;,
-  BMD: &quot;$&quot;, BND: &quot;$&quot;, BOB: &quot;Bs&quot;, BRL: &quot;R$&quot;, BSD: &quot;$&quot;, BTN: &quot;BTN&quot;, BWP: &quot;P&quot;, BYN: &quot;Br&quot;,
-  BZD: &quot;$&quot;, CAD: &quot;$&quot;, CDF: &quot;CDF&quot;, CHF: &quot;CHF&quot;, CLF: &quot;CLF&quot;, CLP: &quot;$&quot;, CNH: &quot;CNH&quot;, CNY: &quot;¥&quot;,
-  COP: &quot;$&quot;, CRC: &quot;₡&quot;, CUP: &quot;$&quot;, CVE: &quot;CVE&quot;, CZK: &quot;Kč&quot;, DJF: &quot;DJF&quot;, DKK: &quot;kr&quot;, DOP: &quot;$&quot;,
-  DZD: &quot;DZD&quot;, EGP: &quot;E£&quot;, ERN: &quot;ERN&quot;, ETB: &quot;ETB&quot;, EUR: &quot;€&quot;, FJD: &quot;$&quot;, FKP: &quot;£&quot;, FOK: &quot;kr&quot;,
-  GBP: &quot;£&quot;, GEL: &quot;₾&quot;, GGP: &quot;£&quot;, GHS: &quot;GH₵&quot;, GIP: &quot;£&quot;, GMD: &quot;GMD&quot;, GNF: &quot;FG&quot;, GTQ: &quot;Q&quot;,
-  GYD: &quot;$&quot;, HKD: &quot;$&quot;, HNL: &quot;L&quot;, HRK: &quot;kn&quot;, HTG: &quot;HTG&quot;, HUF: &quot;Ft&quot;, IDR: &quot;Rp&quot;, ILS: &quot;₪&quot;,
-  IMP: &quot;£&quot;, INR: &quot;₹&quot;, IQD: &quot;IQD&quot;, IRR: &quot;IRR&quot;, ISK: &quot;kr&quot;, JEP: &quot;£&quot;, JMD: &quot;$&quot;, JOD: &quot;JOD&quot;,
-  JPY: &quot;¥&quot;, KES: &quot;KES&quot;, KGS: &quot;сом&quot;, KHR: &quot;៛&quot;, KID: &quot;$&quot;, KMF: &quot;CF&quot;, KRW: &quot;₩&quot;, KWD: &quot;KWD&quot;,
-  KYD: &quot;$&quot;, KZT: &quot;₸&quot;, LAK: &quot;₭&quot;, LBP: &quot;L£&quot;, LKR: &quot;Rs&quot;, LRD: &quot;$&quot;, LSL: &quot;LSL&quot;, LYD: &quot;LYD&quot;,
-  MAD: &quot;MAD&quot;, MDL: &quot;L&quot;, MGA: &quot;Ar&quot;, MKD: &quot;MKD&quot;, MMK: &quot;K&quot;, MNT: &quot;₮&quot;, MOP: &quot;MOP$&quot;, MRU: &quot;MRU&quot;,
-  MUR: &quot;Rs&quot;, MVR: &quot;MVR&quot;, MWK: &quot;MWK&quot;, MXN: &quot;$&quot;, MYR: &quot;RM&quot;, MZN: &quot;MZN&quot;, NAD: &quot;$&quot;, NGN: &quot;₦&quot;,
-  NIO: &quot;C$&quot;, NOK: &quot;kr&quot;, NPR: &quot;Rs&quot;, NZD: &quot;$&quot;, OMR: &quot;OMR&quot;, PAB: &quot;PAB&quot;, PEN: &quot;S/&quot;, PGK: &quot;PGK&quot;,
-  PHP: &quot;₱&quot;, PKR: &quot;Rs&quot;, PLN: &quot;zł&quot;, PYG: &quot;₲&quot;, QAR: &quot;QAR&quot;, RON: &quot;lei&quot;, RSD: &quot;RSD&quot;, RUB: &quot;₽&quot;,
-  RWF: &quot;RF&quot;, SAR: &quot;SAR&quot;, SBD: &quot;$&quot;, SCR: &quot;SCR&quot;, SDG: &quot;SDG&quot;, SEK: &quot;kr&quot;, SGD: &quot;$&quot;, SHP: &quot;£&quot;,
-  SLE: &quot;SLE&quot;, SLL: &quot;SLL&quot;, SOS: &quot;SOS&quot;, SRD: &quot;$&quot;, SSP: &quot;£&quot;, STN: &quot;Db&quot;, SYP: &quot;£&quot;, SZL: &quot;SZL&quot;,
-  THB: &quot;฿&quot;, TJS: &quot;TJS&quot;, TMT: &quot;TMT&quot;, TND: &quot;TND&quot;, TOP: &quot;T$&quot;, TRY: &quot;₺&quot;, TTD: &quot;$&quot;, TVD: &quot;$&quot;,
-  TWD: &quot;$&quot;, TZS: &quot;TZS&quot;, UAH: &quot;₴&quot;, UGX: &quot;UGX&quot;, USD: &quot;$&quot;, UYU: &quot;$&quot;, UZS: &quot;soʻm&quot;, VES: &quot;VES&quot;,
-  VND: &quot;₫&quot;, VUV: &quot;VUV&quot;, WST: &quot;WST&quot;, XAF: &quot;FCFA&quot;, XCD: &quot;$&quot;, XCG: &quot;Cg.&quot;, XDR: &quot;XDR&quot;,
-  XOF: &quot;F CFA&quot;, XPF: &quot;CFPF&quot;, YER: &quot;YER&quot;, ZAR: &quot;R&quot;, ZMW: &quot;ZK&quot;, ZWG: &quot;ZWG&quot;, ZWL: &quot;ZWL&quot;,
-};
-// Your currency is always the first button
-const ADD_IN = [...new Set([CURRENCY, ...BUTTONS])];
+// The widget itself is downloaded once and saved on your iPhone.
+// It changes only when you tap &quot;Update the widget&quot;. Your payments are never sent.
+const SITE = &quot;https://vitalik-svt.github.io/apple_pay_spending_limits/widget.js&quot;;
+const files = FileManager.local();
+const newCode = files.joinPath(files.documentsDirectory(), &quot;apple-pay-widget.txt&quot;);
+const oldCode = files.joinPath(files.documentsDirectory(), &quot;apple-pay-widget-old.txt&quot;);
 
-const SIGN = CURRENCIES[CURRENCY] || CURRENCY;
-const today = new Date();
-const LIMITS = {
-  day: DAY_LIMIT,
-  week: DAY_LIMIT * 7,
-  month: DAY_LIMIT * new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate(),
-};
-
-const fm = FileManager.local();
-const FILE = fm.joinPath(fm.documentsDirectory(), &quot;apple-pay-limits.json&quot;);
-const RATES = fm.joinPath(fm.documentsDirectory(), &quot;apple-pay-rates.json&quot;);
-
-// Shortcuts saves the amount as text (raw). The number and currency are read here
-function readAll() {
-  const items = fm.fileExists(FILE) ? JSON.parse(fm.readString(FILE)) : [];
-  return items.map(x =&gt; {
-    if (x.raw == null) return x;
-    const c = parseCurrency(x.raw);
-    return Object.assign({}, x, { a: parseAmount(x.raw, c) || 0, c });
-  });
+async function download() {
+  const request = new Request(SITE + &quot;?t=&quot; + Date.now());
+  const code = await request.loadString();
+  if (!code.trim().endsWith(&quot;// The end&quot;)) throw new Error(&quot;Could not download the widget. Check the internet and try again.&quot;);
+  files.writeString(newCode, code);
 }
 
-// &quot;12,50 ₾&quot;, &quot;GEL 1,234.50&quot;, &quot;1 234,50&quot; -&gt; number
-const THREE_DECIMALS = [&quot;KWD&quot;, &quot;BHD&quot;, &quot;OMR&quot;, &quot;JOD&quot;, &quot;TND&quot;];
-function parseAmount(text, currency) {
-  const m = String(text).match(/\d[\d.,\s&#x27;’]*/);
-  if (!m) return null;
-  const s = m[0].replace(/[\s&#x27;’]/g, &quot;&quot;).replace(/[.,]+$/, &quot;&quot;);
-  const d = s.match(THREE_DECIMALS.includes(currency) ? /[.,](\d{1,3})$/ : /[.,](\d{1,2})$/);
-  const whole = (d ? s.slice(0, -d[0].length) : s).replace(/[.,]/g, &quot;&quot;);
-  const n = Number(whole + (d ? &quot;.&quot; + d[1] : &quot;&quot;));
-  return n &gt; 0 ? n : null;
+async function run(file) {
+  const widget = eval(&quot;(async settings =&gt; {&quot; + files.readString(file) + &quot;\n})&quot;);
+  await widget({ DAY_LIMIT, CURRENCY, BUTTONS });
 }
 
-// Signs that belong to one currency, and the first choice for signs that many share
-const EXACT = {
-  &quot;US$&quot;: &quot;USD&quot;, &quot;CA$&quot;: &quot;CAD&quot;, &quot;A$&quot;: &quot;AUD&quot;, &quot;AU$&quot;: &quot;AUD&quot;, &quot;NZ$&quot;: &quot;NZD&quot;, &quot;HK$&quot;: &quot;HKD&quot;, &quot;MX$&quot;: &quot;MXN&quot;,
-  &quot;NT$&quot;: &quot;TWD&quot;, &quot;S$&quot;: &quot;SGD&quot;, &quot;R$&quot;: &quot;BRL&quot;, &quot;CN¥&quot;: &quot;CNY&quot;, &quot;JP¥&quot;: &quot;JPY&quot;,
-  &quot;$&quot;: &quot;USD&quot;, &quot;£&quot;: &quot;GBP&quot;, &quot;¥&quot;: &quot;JPY&quot;, &quot;€&quot;: &quot;EUR&quot;,
-};
-const cleanSign = text =&gt; text.replace(/[\d\s.,&#x27;’+\-\u200e\u200f\u061c]/g, &quot;&quot;);
-
-function parseCurrency(text) {
-  const t = String(text);
-  const code = (t.match(/[A-Z]{3}/g) || []).find(c =&gt; CURRENCIES[c]);
-  if (code) return code;
-  const sign = cleanSign(t);
-  if (!sign || sign === cleanSign(SIGN)) return CURRENCY; // no sign, or your own sign
-  if (EXACT[sign]) return EXACT[sign];
-  const same = Object.keys(CURRENCIES).filter(c =&gt; cleanSign(CURRENCIES[c]) === sign);
-  return same.length === 1 ? same[0] : &quot;?&quot;; // many currencies share this sign: do not guess
-}
-
-// A converted amount is valid only for the current currency
-const isConverted = x =&gt; x.g &gt; 0 &amp;&amp; (x.b || &quot;GEL&quot;) === CURRENCY;
-
-// Exchange rates (how many GEL for 1 unit). Your spending is never sent
-async function loadRates() {
-  const saved = fm.fileExists(RATES) ? JSON.parse(fm.readString(RATES)) : null;
-  if (saved &amp;&amp; saved.v === 2 &amp;&amp; Date.now() - saved.t &lt; 12 * 3600000) return saved.r;
-  const sources = [
-    [&quot;https://open.er-api.com/v6/latest/GEL&quot;, // almost all currencies
-      j =&gt; Object.fromEntries(Object.entries(j.rates).map(([k, v]) =&gt; [k, 1 / v]))],
-    [&quot;https://nbg.gov.ge/gw/api/ct/monetarypolicy/currencies/en/json&quot;, // National Bank of Georgia
-      j =&gt; Object.fromEntries(j[0].currencies.map(x =&gt; [x.code, x.rate / x.quantity]))],
-  ];
-  const rates = {};
-  for (const [url, read] of sources) {
-    try {
-      const q = new Request(url);
-      q.timeoutInterval = 8;
-      Object.assign(rates, read(await q.loadJSON()));
-    } catch (e) {}
-  }
-  if (!(rates.USD &gt; 0)) return saved ? saved.r : {};
-  fm.writeString(RATES, JSON.stringify({ t: Date.now(), v: 2, r: rates }));
-  return rates;
-}
-
-// Convert each payment once. No internet: try again next time
-async function convertPending() {
-  const pending = readAll().some(x =&gt; x.c !== CURRENCY &amp;&amp; x.c !== &quot;?&quot; &amp;&amp; !isConverted(x));
-  if (!pending) return;
-  const rates = Object.assign({}, await loadRates(), { GEL: 1 });
-  const items = readAll();
-  for (const x of items) {
-    if (x.c === CURRENCY || isConverted(x) || !(rates[x.c] &gt; 0) || !(rates[CURRENCY] &gt; 0)) continue;
-    x.g = (x.a * rates[x.c]) / rates[CURRENCY];
-    x.b = CURRENCY;
-  }
-  fm.writeString(FILE, JSON.stringify(items));
-}
-
-// Line for today: how much you can spend today and still end the month within the limit.
-// It moves left when you spent too much before. It never goes above the daily limit.
-function planForToday(spentBefore, now) {
-  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-  const daysLeft = daysInMonth - now.getDate() + 1;
-  return Math.max(0, Math.min(DAY_LIMIT, (LIMITS.month - spentBefore) / daysLeft));
-}
-
-function totals(now) {
-  const y = now.getFullYear(), mo = now.getMonth(), d = now.getDate();
-  const from = {
-    day: new Date(y, mo, d).getTime(),
-    week: new Date(y, mo, d - ((now.getDay() + 6) % 7)).getTime(), // from Monday
-    month: new Date(y, mo, 1).getTime(),
-  };
-  const items = readAll();
-  const value = x =&gt; (x.c === CURRENCY ? x.a : isConverted(x) ? x.g : 0);
-  const sum = k =&gt; items.filter(x =&gt; x.t &gt;= from[k]).reduce((s, x) =&gt; s + value(x), 0);
-  const day = sum(&quot;day&quot;), month = sum(&quot;month&quot;);
-  return {
-    day, week: sum(&quot;week&quot;), month, dayPlan: planForToday(month - day, now),
-    other: items.filter(x =&gt; !value(x) &amp;&amp; x.t &gt;= from.month).length,
-  };
-}
-
-// Lines for week and month: where you would be with the same amount every day
-const PLAN = {
-  week: DAY_LIMIT * (((today.getDay() + 6) % 7) + 1),
-  month: DAY_LIMIT * today.getDate(),
-};
-const statusOf = (spent, plan, limit) =&gt; (spent &gt; limit ? &quot;over&quot; : spent &gt; plan ? &quot;fast&quot; : &quot;ok&quot;);
-const statusColor = { ok: () =&gt; Color.green(), fast: () =&gt; Color.orange(), over: () =&gt; Color.red() };
-const statusSign = { ok: &quot;✓&quot;, fast: &quot;↑&quot;, over: &quot;!&quot; };
-function statusText(spent, plan, limit) {
-  const st = statusOf(spent, plan, limit);
-  if (st === &quot;over&quot;) return &quot;Over limit by &quot; + fmt(spent - limit) + &quot; &quot; + SIGN;
-  if (st === &quot;fast&quot;) return &quot;Ahead of plan by &quot; + fmt(spent - plan) + &quot; &quot; + SIGN;
-  return &quot;On track&quot;;
-}
-
-const fmt = n =&gt; String(Math.round(n));
-const left = (spent, limit) =&gt;
-  spent &gt; limit ? &quot;Over by &quot; + fmt(spent - limit) + &quot; &quot; + SIGN : fmt(fmt(limit) - fmt(spent)) + &quot; &quot; + SIGN + &quot; left&quot;;
-function dayText(s) {
-  if (s.month &gt;= LIMITS.month) return &quot;Monthly limit reached&quot;;
-  // Near the end of the month there can be less left for the month than for the day
-  const monthLeft = LIMITS.month - s.month;
-  if (s.day &lt;= LIMITS.day &amp;&amp; monthLeft &lt; LIMITS.day - s.day) return fmt(monthLeft) + &quot; &quot; + SIGN + &quot; left this month&quot;;
-  return left(s.day, LIMITS.day);
-}
-
-function label(parent, text, font, color) {
-  const t = parent.addText(text);
-  t.font = font;
-  t.lineLimit = 1;
-  t.minimumScaleFactor = 0.6;
-  if (color) t.textColor = color;
-  return t;
-}
-
-// Slider: color = spent, vertical line on top = do not go past it today
-function slider(parent, spent, plan, limit, width) {
-  const height = 11, thick = 6, mark = 3, top = (height - thick) / 2;
-  const ctx = new DrawContext();
-  ctx.size = new Size(width, height);
-  ctx.opaque = false;
-  ctx.respectScreenScale = true;
-  const pill = (w, color) =&gt; {
-    const path = new Path();
-    path.addRoundedRect(new Rect(0, top, w, thick), thick / 2, thick / 2);
-    ctx.addPath(path);
-    ctx.setFillColor(color);
-    ctx.fillPath();
-  };
-  pill(width, new Color(&quot;#8E8E93&quot;, 0.3));
-  if (spent &gt; 0) pill(Math.max(thick, Math.min(spent / limit, 1) * width), statusColor[statusOf(spent, plan, limit)]());
-
-  const box = parent.addStack();
-  box.size = new Size(width, height);
-  box.backgroundImage = ctx.getImage();
-  const x = Math.min(plan / limit, 1) * (width - mark);
-  if (x &gt;= 1) box.addSpacer(x);
-  const line = box.addStack();
-  line.size = new Size(mark, height);
-  line.cornerRadius = mark / 2;
-  line.backgroundColor = Color.dynamic(Color.black(), Color.white());
-  box.addSpacer();
-}
-
-function row(parent, name, spent, plan, limit, width, size) {
-  const st = statusOf(spent, plan, limit);
-  const line = parent.addStack();
-  line.size = new Size(width, 0);
-  label(line, name, Font.systemFont(size), Color.gray());
-  line.addSpacer();
-  label(line, fmt(spent) + &quot;/&quot; + fmt(limit), Font.semiboldSystemFont(size), st === &quot;ok&quot; ? null : statusColor[st]());
-  parent.addSpacer(1);
-  slider(parent, spent, plan, limit, width);
-}
-
-function ring(spent, limit) {
-  const S = 180, R = 78, W = 15;
-  const ctx = new DrawContext();
-  ctx.size = new Size(S, S);
-  ctx.opaque = false;
-  ctx.respectScreenScale = true;
-  const share = Math.min(spent / limit, 1);
-  const dots = 180;
-  for (let i = 0; i &lt; dots; i++) {
-    const a = (i / dots) * 2 * Math.PI - Math.PI / 2;
-    ctx.setFillColor(new Color(&quot;#FFFFFF&quot;, i / dots &lt; share ? 1 : 0.25));
-    ctx.fillEllipse(new Rect(S / 2 + R * Math.cos(a) - W / 2, S / 2 + R * Math.sin(a) - W / 2, W, W));
-  }
-  ctx.setTextAlignedCenter();
-  ctx.setTextColor(Color.white());
-  const text = fmt(spent);
-  const size = text.length &gt; 4 ? 36 : 52;
-  ctx.setFont(Font.boldSystemFont(size));
-  ctx.drawTextInRect(text, new Rect(20, S / 2 - size * 0.62, S - 40, size * 1.3));
-  return ctx.getImage();
-}
-
-// Check the settings: is there a rate for each currency?
-async function checkCurrency() {
-  const rates = await loadRates();
-  if (!(rates.USD &gt; 0)) return &quot;&quot;; // no internet, cannot check
-  const unknown = ADD_IN.filter(c =&gt; c !== &quot;GEL&quot; &amp;&amp; !(rates[c] &gt; 0));
-  return unknown.length ? &quot;No rate found. Check the currency code: &quot; + unknown.join(&quot;, &quot;) : &quot;&quot;;
-}
-
-// Show the new numbers now. The widget on the Home Screen changes later, when iOS updates it
-async function showWidget() {
-  Script.setWidget(build(&quot;small&quot;));
-  await build(&quot;medium&quot;).presentMedium();
-}
-
-// Opens when you tap the widget: add a payment or delete the last one
-async function openAddDialog() {
-  let hint = await checkCurrency();
-  while (true) {
-    const items = readAll();
-    const last = items[items.length - 1];
-    const lastText = last ? last.a + &quot; &quot; + last.c : &quot;&quot;;
-    const alert = new Alert();
-    alert.title = &quot;Add a payment&quot;;
-    if (hint) alert.message = hint;
-    const field = alert.addTextField(&quot;Amount&quot;, &quot;&quot;);
-    if (field &amp;&amp; field.setDecimalPadKeyboard) field.setDecimalPadKeyboard();
-    const currencies = ADD_IN;
-    for (const c of currencies) alert.addAction(&quot;Add in &quot; + (CURRENCIES[c] || c) + &quot; (&quot; + c + &quot;)&quot;);
-    if (last) alert.addDestructiveAction(&quot;Delete last: &quot; + lastText);
-    alert.addCancelAction(&quot;Close&quot;);
-
-    const choice = await alert.presentAlert();
-    if (choice === -1) return;
-
-    if (choice === currencies.length) {
-      const confirm = new Alert();
-      confirm.title = &quot;Delete &quot; + lastText + &quot;?&quot;;
-      confirm.message = new Date(last.t).toLocaleString();
-      confirm.addDestructiveAction(&quot;Delete&quot;);
-      confirm.addCancelAction(&quot;Cancel&quot;);
-      if ((await confirm.presentAlert()) === 0) {
-        fm.writeString(FILE, JSON.stringify(readAll().filter(x =&gt; !(x.t === last.t &amp;&amp; x.a === last.a))));
-        await showWidget();
-        return;
-      }
-      continue;
-    }
-
-    const amount = parseAmount(alert.textFieldValue(0), currencies[choice]);
-    if (amount === null) {
-      hint = &quot;Please enter a number&quot;;
-      continue;
-    }
-    fm.writeString(FILE, JSON.stringify(readAll().concat({ t: Date.now(), a: amount, c: currencies[choice], m: &quot;&quot; })));
-    await convertPending();
-    await showWidget();
-    return;
-  }
-}
-
-function build(family) {
-  const now = new Date();
-  const s = totals(now);
-  const w = new ListWidget();
-  w.url = &quot;scriptable:///run?scriptName=&quot; + encodeURIComponent(Script.name());
-
-  // Refresh in 5 minutes, and at midnight for the new day
-  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
-  w.refreshAfterDate = new Date(Math.min(now.getTime() + 5 * 60000, midnight));
-
-  if (family === &quot;accessoryInline&quot;) {
-    w.addText(&quot;Today &quot; + fmt(s.day) + &quot; of &quot; + fmt(LIMITS.day));
-    return w;
-  }
-  if (family === &quot;accessoryCircular&quot;) {
-    w.setPadding(0, 0, 0, 0);
-    const img = w.addImage(ring(s.day, LIMITS.day));
-    img.centerAlignImage();
-    return w;
-  }
-  if (family === &quot;accessoryRectangular&quot;) {
-    label(w, &quot;Today &quot; + fmt(s.day) + &quot; of &quot; + fmt(LIMITS.day), Font.semiboldSystemFont(15));
-    label(w, dayText(s), Font.systemFont(14));
-    label(w, &quot;Week &quot; + fmt(s.week) + &quot;/&quot; + fmt(LIMITS.week) + &quot; &quot; + statusSign[statusOf(s.week, PLAN.week, LIMITS.week)], Font.systemFont(14));
-    return w;
-  }
-
-  // All content stands in one column in the middle, so left and right margins are always equal
-  const small = family === &quot;small&quot;;
-  const size = Device.screenSize();
-  const screen = Math.min(size.width, size.height);
-  const phone = screen &lt;= 500;
-  const width = small ? (phone ? Math.round(screen * 0.313) : 126) : (phone ? Math.round(screen * 0.77) : 280);
-  const low = screen &lt; 390; // a small iPhone has less height
-  w.backgroundColor = Color.dynamic(Color.white(), new Color(&quot;#1C1C1E&quot;));
-  w.setPadding(low ? 11 : 13, 0, low ? 12 : 16, 0);
-  const middle = w.addStack();
-  middle.addSpacer();
-  const c = middle.addStack();
-  c.layoutVertically();
-  c.size = new Size(width, 0);
-  middle.addSpacer();
-
-  label(c, &quot;Today&quot;, Font.mediumSystemFont(12), Color.gray());
-  label(c, fmt(s.day) + &quot; &quot; + SIGN, Font.boldSystemFont(small ? 24 : 26), s.day &gt; LIMITS.day ? Color.red() : null);
-  slider(c, s.day, s.dayPlan, LIMITS.day, width);
-  c.addSpacer(1);
-  const other = s.other &gt; 0 ? &quot; · no rate: &quot; + s.other : &quot;&quot;;
-  label(c, dayText(s) + other, Font.systemFont(12), Color.gray());
-  c.addSpacer();
-  if (small) {
-    row(c, &quot;Week&quot;, s.week, PLAN.week, LIMITS.week, width, 11);
-    c.addSpacer(3);
-    row(c, &quot;Month&quot;, s.month, PLAN.month, LIMITS.month, width, 11);
+if (!files.fileExists(newCode)) await download();
+try {
+  await run(newCode);
+} catch (error) {
+  // The new version does not work: use the old one, or download it again
+  console.error(error);
+  if (files.fileExists(oldCode)) {
+    await run(oldCode);
   } else {
-    const cols = c.addStack();
-    const column = (name, key) =&gt; {
-      const col = cols.addStack();
-      col.layoutVertically();
-      row(col, name, s[key], PLAN[key], LIMITS[key], (width - 16) / 2, 13);
-      col.addSpacer(2);
-      label(col, statusText(s[key], PLAN[key], LIMITS[key]), Font.systemFont(11), Color.gray());
-    };
-    column(&quot;Week&quot;, &quot;week&quot;);
-    cols.addSpacer(16);
-    column(&quot;Month&quot;, &quot;month&quot;);
+    await download();
+    await run(newCode);
   }
-  return w;
-}
-
-if (config.runsInWidget) {
-  await convertPending();
-  Script.setWidget(build(config.widgetFamily));
-} else {
-  await convertPending();
-  await openAddDialog();
-}
-Script.complete();</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div></li>
+}</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div></li>
 <li>Change the settings at the top of the code:
 <pre><code>const DAY_LIMIT = 100;
 const CURRENCY = "USD";
@@ -469,7 +121,7 @@ const BUTTONS = ["USD", "EUR"];</code></pre>
 <ul><li><code>DAY_LIMIT</code> is how much you want to spend per day. The week and month limits are counted for you.</li>
 <li><code>CURRENCY</code> is <code>USD</code> by default. You can change it to any code <a href="https://www.exchangerate-api.com/docs/supported-currencies">from this list</a>.<span class="url">https://www.exchangerate-api.com/docs/supported-currencies</span></li>
 <li><code>BUTTONS</code> are the currencies you can choose when you add a payment by hand. Use codes from the same list. Your own currency is always the first button.</li></ul></li>
-<li><strong>Short test:</strong> run the script. You should see the window <span class="n"><span class="k">Add a payment</span>.</span> Tap <span class="n"><span class="k">Close</span>.</span></li></ol></section>
+<li><strong>Short test:</strong> run the script. The first time it needs internet. You should see the window <span class="n"><span class="k">Add a payment</span>.</span> Tap <span class="n"><span class="k">Close</span>.</span></li></ol></section>
 
 <section><div class="step"><b>2</b><h2>Save payments automatically</h2></div>
 <p>You will build an automation with two blocks:</p>
@@ -527,9 +179,10 @@ Script.complete();</textarea><p class="tip">Button does not work? Tap the code, 
 <p>Pay for something with your iPhone, then tap the widget. The red button should show this payment. The widget on your screen can take a few minutes to change.</p></section>
 
 <section><h2>Questions</h2>
-<details><summary>I changed the code, but the widget looks the same</summary><p>Remove the widget and add it again. Your payments will stay.</p></details>
+<details><summary>I changed the settings, but the widget looks the same</summary><p>Remove the widget and add it again. Your payments will stay.</p></details>
 <details><summary>Does it count online payments?</summary><p>No, only payments in a shop, when you hold your iPhone near the terminal. For payments on websites and in apps, tap the widget and add them by hand.</p></details>
 <details><summary>A payment in a shop is missing</summary><p>Sometimes Wallet sends the amount too late, or does not send it. Tap the widget and add it by hand.</p></details>
+<details><summary>How do I update the widget?</summary><p>When there is a new version, you will see <strong>Tap to update</strong> on the widget. Tap it, then tap <span class="n"><span class="k">Update the widget</span>.</span> Your settings and payments will stay.</p></details>
 <details><summary>When do the limits start again?</summary><p>Every day at midnight, every Monday, and on the 1st of every month.</p></details>
 <details><summary>Can I see all my payments?</summary><p>Yes. In Scriptable, make one more script, name it <span class="n"><code>SpendHistory</code>,</span> paste this code and run it:</p><div class="code"><button type="button">Copy the history code</button><textarea readonly spellcheck="false" aria-label="the history code">const fm = FileManager.local();
 const path = fm.joinPath(fm.documentsDirectory(), &quot;apple-pay-limits.json&quot;);
@@ -546,7 +199,7 @@ Script.complete();</textarea><p class="tip">Button does not work? Tap the code, 
 <details><summary>What if I delete Scriptable?</summary><p>You will probably lose your payment history.</p></details>
 <details><summary>Is my data sent anywhere?</summary><p>No.</p><ul><li>Your iPhone gives the script only one thing: the amount, for example <span class="n"><code>12.50 $</code>.</span> No card number, no shop name, no balance.</li>
 <li>The amounts are saved only on your iPhone, inside Scriptable.</li>
-<li>The script goes online only to download exchange rates. Your payments are not in that request.</li></ul></details></section>
+<li>The script goes online only to download exchange rates and new versions of the widget. Your payments are not in these requests.</li></ul></details></section>
 </main>
 <script>
 {
