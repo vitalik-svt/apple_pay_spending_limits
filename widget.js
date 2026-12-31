@@ -334,7 +334,7 @@ async function openAddDialog() {
     if (field && field.setDecimalPadKeyboard) field.setDecimalPadKeyboard();
     const currencies = ADD_IN;
     for (const c of currencies) alert.addAction("Add in " + (CURRENCIES[c] || c) + " (" + c + ")");
-    if (update) alert.addAction("Update the widget");
+    if (update) alert.addAction("🔄 Update the widget!");
     if (last) alert.addDestructiveAction("Delete last: " + lastText);
     alert.addCancelAction("Close");
 
