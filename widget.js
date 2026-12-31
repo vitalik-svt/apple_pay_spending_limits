@@ -6,7 +6,7 @@ let BUTTONS = ["USD", "EUR"];  // more currency buttons in the "Add a payment" w
 // All codes and countries: https://www.exchangerate-api.com/docs/supported-currencies
 // --------------------------------------------
 
-const VERSION = 2;
+const VERSION = 3;
 // The short script downloads this file and gives it your settings. If you copied the full code, there are no updates
 const CAN_UPDATE = typeof settings !== "undefined";
 if (CAN_UPDATE) ({ DAY_LIMIT, CURRENCY, BUTTONS } = settings);
@@ -427,7 +427,7 @@ function build(family) {
   head.size = new Size(width, 0);
   label(head, "Today", Font.mediumSystemFont(12), Color.gray());
   head.addSpacer();
-  if (hasUpdate()) label(head, "Tap to update", Font.semiboldSystemFont(11), Color.blue());
+  if (hasUpdate()) label(head, "Tap to update!", Font.semiboldSystemFont(11), Color.blue());
   label(c, fmt(s.day) + " " + SIGN, Font.boldSystemFont(small ? 24 : 26), s.day > LIMITS.day ? Color.red() : null);
   slider(c, s.day, s.dayPlan, LIMITS.day, width);
   c.addSpacer(1);
