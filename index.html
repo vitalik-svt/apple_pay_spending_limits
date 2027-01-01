@@ -63,7 +63,7 @@ li pre,li pre code{font-size:13px;white-space:pre-wrap}li h3{margin:22px 0 4px}d
 
 <section><h2>How to use it</h2>
 <div class="two"><div class="easy"><h3>Just pay</h3><p>Just pay in a shop with Apple Pay.</p><p>…</p><p><strong>That’s it!</strong></p></div>
-<div><h3>Enter manually if needed</h3><p>Tap the widget to add online payments or cash, to delete the last one, or to see how much you spent each month.</p><img src="img/add-payment.png?v=80a8187a" width="656" height="840" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></div></div></section>
+<div><h3>Enter manually if needed</h3><p>Tap the widget to add online payments or cash. Tap <span class="k">Show history</span> to see how much you spent each month, or to delete the last payment.</p><img src="img/add-payment.png?v=4949440b" width="656" height="752" loading="lazy" alt="Window with an amount field, a button for each currency and a red delete button"></div></div></section>
 
 <section id="start"><h2>What you need</h2>
 <ul><li>iPhone with Apple Pay and <strong>iOS 17 or later</strong>. Check it in <span class="k">Settings</span> → <span class="k">General</span> → <span class="n"><span class="k">About</span>.</span></li>
@@ -127,7 +127,7 @@ try {
 }</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div>
 <h3>When there is a new version</h3>
 <div class="pair"><figure><figcaption><b>1.</b> You will see <strong>Tap to update!</strong> Tap the widget.</figcaption><img src="img/update.png?v=d24c3e3c" width="680" height="660" loading="lazy" alt="The widget with the text Tap to update"></figure>
-<figure><figcaption><b>2.</b> Tap <strong>🔄 Update the widget!</strong> Your settings and payments will stay.</figcaption><img src="img/update-window.png?v=f801f769" width="680" height="660" loading="lazy" alt="The window with the button Update the widget"></figure></div>
+<figure><figcaption><b>2.</b> Tap <strong>🔄 Update the widget!</strong> Your settings and payments will stay.</figcaption><img src="img/update-window.png?v=ec00bba8" width="680" height="660" loading="lazy" alt="The window with the button Update the widget"></figure></div>
 <details><summary>Without updates</summary>
 <p>This is the full code of the widget. It will not tell you about new versions. <strong>The code on this page is always the newest one.</strong> To update, come back here and copy it again.</p>
 <div class="code"><button type="button">Copy the full code</button><textarea id="full" readonly spellcheck="false" aria-label="the full code">Loading…</textarea><p class="tip">This is the file <a href="widget.js">widget.js</a>.</p></div></details></li>
@@ -199,7 +199,7 @@ Script.complete();</textarea><p class="tip">Button does not work? Tap the code, 
 <details><summary>A payment in a shop is missing</summary><p>Sometimes Wallet sends the amount too late, or does not send it. Tap the widget and add it by hand.</p></details>
 <details><summary>How do I update the widget?</summary><p>When there is a new version, you will see <strong>Tap to update!</strong> on the widget. Tap it, then tap <span class="k">🔄 Update the widget!</span> Your settings and payments will stay.</p><p>If you copied the full code, copy it again and change the settings again.</p></details>
 <details><summary>When do the limits start again?</summary><p>Every day at midnight, every Monday, and on the 1st of every month.</p></details>
-<details><summary>Can I see my history?</summary><p>Yes. Tap the widget, then <span class="n"><span class="k">Show history</span>.</span> You will see how much you spent each month.</p><p>If you want to see every payment: in Scriptable, make one more script, name it <span class="n"><code>SpendHistory</code>,</span> paste this code and run it:</p><div class="code"><button type="button">Copy the history code</button><textarea readonly spellcheck="false" aria-label="the history code">const fm = FileManager.local();
+<details><summary>Can I see my history?</summary><p>Yes. Tap the widget, then <span class="n"><span class="k">Show history</span>.</span> You will see how much you spent each month. There you can also delete the last payment.</p><p>If you want to see every payment: in Scriptable, make one more script, name it <span class="n"><code>SpendHistory</code>,</span> paste this code and run it:</p><div class="code"><button type="button">Copy the history code</button><textarea readonly spellcheck="false" aria-label="the history code">const fm = FileManager.local();
 const path = fm.joinPath(fm.documentsDirectory(), &quot;apple-pay-limits.json&quot;);
 const transactions = fm.fileExists(path) ? JSON.parse(fm.readString(path)) : [];
 

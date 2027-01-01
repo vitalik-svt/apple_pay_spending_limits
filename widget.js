@@ -6,7 +6,7 @@ let BUTTONS = ["USD", "EUR"];  // currencies for payments you add by hand. Your 
 // All codes and countries: https://www.exchangerate-api.com/docs/supported-currencies
 // --------------------------------------------
 
-const VERSION = 6;
+const VERSION = 7;
 // The short script downloads this file and gives it your settings. If you copied the full code, there are no updates
 const CAN_UPDATE = typeof settings !== "undefined";
 if (CAN_UPDATE) ({ DAY_LIMIT, CURRENCY, BUTTONS } = settings);
@@ -320,8 +320,9 @@ async function showWidget() {
   await build("medium").presentMedium();
 }
 
-// How much you spent each month, the newest month first
-async function showHistory() {
+// How much you spent each month, the newest month first.
+// Returns true if you tap the last row, to delete the last payment
+async function showHistory(deleteText) {
   const months = {};
   let notCounted = 0;
   for (const x of readAll()) {
@@ -347,7 +348,15 @@ async function showHistory() {
     addRow(name, fmt(months[month]) + " " + SIGN, false);
   }
   if (notCounted) addRow("Not counted (no rate)", String(notCounted), false);
+  let wantsDelete = false;
+  const deleteRow = new UITableRow();
+  const cell = deleteRow.addText(deleteText);
+  cell.titleColor = Color.red();
+  cell.centerAligned();
+  deleteRow.onSelect = () => { wantsDelete = true; };
+  table.addRow(deleteRow);
   await table.present();
+  return wantsDelete;
 }
 
 // Opens when you tap the widget: add a payment or delete the last one
@@ -359,14 +368,13 @@ async function openAddDialog() {
     const lastText = last ? last.a + " " + last.c : "";
     const alert = new Alert();
     const update = hasUpdate();
-    if (hint) alert.message = hint;
+    alert.message = hint || "\u00A0"; // with a second line iOS makes the title bold and puts it on the left
     alert.title = "Enter amount";
     const field = alert.addTextField("0", "");
     if (field && field.setDecimalPadKeyboard) field.setDecimalPadKeyboard();
     const currencies = ADD_IN;
     for (const c of currencies) alert.addAction("Add in " + (CURRENCIES[c] || c) + " (" + c + ")");
     if (update) alert.addAction("🔄 Update the widget!");
-    if (last) alert.addDestructiveAction("Delete last: " + lastText);
     if (last) alert.addAction("Show history");
     alert.addCancelAction("Close");
 
@@ -387,6 +395,8 @@ async function openAddDialog() {
     }
 
     if (choice === currencies.length + (update ? 1 : 0)) {
+      hint = "";
+      if (!(await showHistory("Delete last: " + lastText))) continue;
       const confirm = new Alert();
       confirm.title = "Delete " + lastText + "?";
       confirm.message = new Date(last.t).toLocaleString();
@@ -397,12 +407,6 @@ async function openAddDialog() {
         await showWidget();
         return;
       }
-      continue;
-    }
-
-    if (choice === currencies.length + (update ? 2 : 1)) {
-      await showHistory();
-      hint = "";
       continue;
     }
 
