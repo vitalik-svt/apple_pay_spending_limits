@@ -320,9 +320,8 @@ async function showWidget() {
   await build("medium").presentMedium();
 }
 
-// How much you spent each month, the newest month first.
-// Returns true if you tap the last row, to delete the last payment
-async function showHistory(deleteText) {
+// How much you spent each month, the newest month first
+async function showHistory() {
   const months = {};
   let notCounted = 0;
   for (const x of readAll()) {
@@ -348,15 +347,7 @@ async function showHistory(deleteText) {
     addRow(name, fmt(months[month]) + " " + SIGN, false);
   }
   if (notCounted) addRow("Not counted (no rate)", String(notCounted), false);
-  let wantsDelete = false;
-  const deleteRow = new UITableRow();
-  const cell = deleteRow.addText(deleteText);
-  cell.titleColor = Color.red();
-  cell.centerAligned();
-  deleteRow.onSelect = () => { wantsDelete = true; };
-  table.addRow(deleteRow);
   await table.present();
-  return wantsDelete;
 }
 
 // Opens when you tap the widget: add a payment or delete the last one
@@ -375,6 +366,7 @@ async function openAddDialog() {
     const currencies = ADD_IN;
     for (const c of currencies) alert.addAction("Add in " + (CURRENCIES[c] || c) + " (" + c + ")");
     if (update) alert.addAction("🔄 Update the widget!");
+    if (last) alert.addDestructiveAction("Delete last: " + lastText);
     if (last) alert.addAction("Show history");
     alert.addCancelAction("Close");
 
@@ -395,8 +387,6 @@ async function openAddDialog() {
     }
 
     if (choice === currencies.length + (update ? 1 : 0)) {
-      hint = "";
-      if (!(await showHistory("Delete last: " + lastText))) continue;
       const confirm = new Alert();
       confirm.title = "Delete " + lastText + "?";
       confirm.message = new Date(last.t).toLocaleString();
@@ -407,6 +397,12 @@ async function openAddDialog() {
         await showWidget();
         return;
       }
+      continue;
+    }
+
+    if (choice === currencies.length + (update ? 2 : 1)) {
+      await showHistory();
+      hint = "";
       continue;
     }
 
