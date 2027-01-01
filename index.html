@@ -164,9 +164,7 @@ if (/\d/.test(transactionAmount)) {
   const path = fm.joinPath(fm.documentsDirectory(), &quot;apple-pay-limits.json&quot;);
   const transactions = fm.fileExists(path) ? JSON.parse(fm.readString(path)) : [];
   transactions.push({ t: Date.now(), raw: transactionAmount.trim() });
-  const yearAgo = Date.now() - 365 * 24 * 60 * 60 * 1000;
-  const recent = transactions.filter(x =&gt; x.t &gt; yearAgo);
-  fm.writeString(path, JSON.stringify(recent));
+  fm.writeString(path, JSON.stringify(transactions));
 } else {
   const notification = new Notification();
   notification.title = &quot;Payment not saved&quot;;
@@ -212,7 +210,7 @@ const lines = transactions.reverse().map(x =&gt; {
 });
 
 await QuickLook.present(lines.join(&quot;\n&quot;) || &quot;Nothing here yet&quot;);
-Script.complete();</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div><p>Payments older than one year are deleted.</p></details>
+Script.complete();</textarea><p class="tip">Button does not work? Tap the code, then <span class="k">Select All</span> and <span class="n"><span class="k">Copy</span>.</span></p></div></details>
 <details><summary>What if I delete Scriptable?</summary><p>You will probably lose your payment history.</p></details>
 <details><summary>Is my data sent anywhere?</summary><p>No.</p><ul><li>Your iPhone gives the script only one thing: the amount, for example <span class="n"><code>12.50 $</code>.</span> No card number, no shop name, no balance.</li>
 <li>The amounts are saved only on your iPhone, inside Scriptable.</li>
