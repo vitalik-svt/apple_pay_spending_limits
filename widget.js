@@ -6,7 +6,7 @@ let BUTTONS = ["USD", "EUR"];  // currencies for payments you add by hand. Your 
 // All codes and countries: https://www.exchangerate-api.com/docs/supported-currencies
 // --------------------------------------------
 
-const VERSION = 5;
+const VERSION = 6;
 // The short script downloads this file and gives it your settings. If you copied the full code, there are no updates
 const CAN_UPDATE = typeof settings !== "undefined";
 if (CAN_UPDATE) ({ DAY_LIMIT, CURRENCY, BUTTONS } = settings);
@@ -190,6 +190,9 @@ function planForToday(spentBefore, now) {
   return Math.max(0, Math.min(DAY_LIMIT, (LIMITS.month - spentBefore) / daysLeft));
 }
 
+// Amount in your currency. 0 = no exchange rate yet
+const value = x => (x.c === CURRENCY ? x.a : isConverted(x) ? x.g : 0);
+
 function totals(now) {
   const y = now.getFullYear(), mo = now.getMonth(), d = now.getDate();
   const from = {
@@ -198,7 +201,6 @@ function totals(now) {
     month: new Date(y, mo, 1).getTime(),
   };
   const items = readAll();
-  const value = x => (x.c === CURRENCY ? x.a : isConverted(x) ? x.g : 0);
   const sum = k => items.filter(x => x.t >= from[k]).reduce((s, x) => s + value(x), 0);
   const day = sum("day"), month = sum("month");
   return {
@@ -318,6 +320,36 @@ async function showWidget() {
   await build("medium").presentMedium();
 }
 
+// How much you spent each month, the newest month first
+async function showHistory() {
+  const months = {};
+  let notCounted = 0;
+  for (const x of readAll()) {
+    const date = new Date(x.t);
+    const month = date.getFullYear() * 12 + date.getMonth();
+    months[month] = (months[month] || 0) + value(x);
+    if (!value(x)) notCounted++;
+  }
+  const table = new UITable();
+  table.showSeparators = true;
+  const addRow = (name, sum, isHeader) => {
+    const line = new UITableRow();
+    line.isHeader = isHeader;
+    line.addText(name).widthWeight = 65;
+    const right = line.addText(sum);
+    right.widthWeight = 35;
+    right.rightAligned();
+    table.addRow(line);
+  };
+  addRow("Month", "Spent", true);
+  for (const month of Object.keys(months).map(Number).sort((a, b) => b - a)) {
+    const name = new Date(Math.floor(month / 12), month % 12, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    addRow(name, fmt(months[month]) + " " + SIGN, false);
+  }
+  if (notCounted) addRow("Not counted (no rate)", String(notCounted), false);
+  await table.present();
+}
+
 // Opens when you tap the widget: add a payment or delete the last one
 async function openAddDialog() {
   let hint = await checkCurrency();
@@ -327,13 +359,15 @@ async function openAddDialog() {
     const lastText = last ? last.a + " " + last.c : "";
     const alert = new Alert();
     const update = hasUpdate();
-    alert.message = hint || "\u00A0"; // an empty line: without it iOS cuts off the top of the field
-    const field = alert.addTextField("Enter amount", "");
+    if (hint) alert.message = hint;
+    alert.title = "Enter amount";
+    const field = alert.addTextField("0", "");
     if (field && field.setDecimalPadKeyboard) field.setDecimalPadKeyboard();
     const currencies = ADD_IN;
     for (const c of currencies) alert.addAction("Add in " + (CURRENCIES[c] || c) + " (" + c + ")");
     if (update) alert.addAction("🔄 Update the widget!");
     if (last) alert.addDestructiveAction("Delete last: " + lastText);
+    if (last) alert.addAction("Show history");
     alert.addCancelAction("Close");
 
     const choice = await alert.presentAlert();
@@ -363,6 +397,12 @@ async function openAddDialog() {
         await showWidget();
         return;
       }
+      continue;
+    }
+
+    if (choice === currencies.length + (update ? 2 : 1)) {
+      await showHistory();
+      hint = "";
       continue;
     }
 
