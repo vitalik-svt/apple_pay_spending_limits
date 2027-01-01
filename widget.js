@@ -6,7 +6,7 @@ let BUTTONS = ["USD", "EUR"];  // currencies for payments you add by hand. Your 
 // All codes and countries: https://www.exchangerate-api.com/docs/supported-currencies
 // --------------------------------------------
 
-const VERSION = 7;
+const VERSION = 6;
 // The short script downloads this file and gives it your settings. If you copied the full code, there are no updates
 const CAN_UPDATE = typeof settings !== "undefined";
 if (CAN_UPDATE) ({ DAY_LIMIT, CURRENCY, BUTTONS } = settings);
@@ -359,7 +359,7 @@ async function openAddDialog() {
     const lastText = last ? last.a + " " + last.c : "";
     const alert = new Alert();
     const update = hasUpdate();
-    alert.message = hint || "\u00A0"; // with a second line iOS makes the title bold and puts it on the left
+    if (hint) alert.message = hint;
     alert.title = "Enter amount";
     const field = alert.addTextField("0", "");
     if (field && field.setDecimalPadKeyboard) field.setDecimalPadKeyboard();
